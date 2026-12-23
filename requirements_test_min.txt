@@ -1,0 +1,33 @@
+# Test and lint environment for the oldest supported Home Assistant release:
+#   pip install -r requirements_test_min.txt
+# requirements_test.txt is the same for the current release.
+#
+# Before 2026.11 Home Assistant did not publish its test helpers. For those
+# releases pytest-homeassistant-custom-component provides them: 0.13.375 is
+# its last release and installs homeassistant==2026.10.4, together with pytest
+# and its plugins. The pytest-cov pin must stay equal to the one that
+# pytest-homeassistant-custom-component itself requires.
+#
+# This file changes only when the minimum Home Assistant version in hacs.json
+# is raised. For a minimum of 2026.11 or newer, replace everything below the
+# comments with the content of requirements_test.txt at that release, and name
+# the release in .github/workflows/ci.yml and in the README.
+# tests/test_repo.py fails until all of them agree with what is installed.
+pytest-homeassistant-custom-component==0.13.375
+pytest-cov==7.1.0
+# Keep equal to the ruff pin in requirements_test.txt.
+ruff==0.17.8
+
+# Requirements of the Home Assistant "bluetooth" and "usb" integrations, which
+# the tests set up. They are not dependencies of the homeassistant wheel, so
+# they are listed here with the exact pins from the manifests of those
+# integrations at Home Assistant 2026.10.4.
+aiousbwatcher==1.1.2
+bleak==3.0.2
+bleak-retry-connector==4.7.1
+bluetooth-adapters==2.4.0
+bluetooth-auto-recovery==1.6.4
+bluetooth-data-tools==1.29.24
+dbus-fast==5.0.22
+habluetooth==7.1.2
+serialx==1.11.0

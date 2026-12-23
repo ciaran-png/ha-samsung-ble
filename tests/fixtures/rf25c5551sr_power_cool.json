@@ -1,0 +1,46 @@
+{
+  "appliance": "Samsung RF25C5551SR/AA French Door Refrigerator",
+  "captured": "2026-12-22",
+  "source": "captures/power-cool-raw.log",
+  "description": "Power Cool switched on in the SmartThings app and switched off again. The probe logged every change of the 421f status frame once (de-duplicated, timed to the second, without signal strength) and what the app displayed for the two compartments before, during and after. 't' is seconds from the first log line. No identity frame, and so no Bluetooth address, was logged.",
+  "local_name": "Fridge",
+  "events": [
+    {
+      "t": 0.0,
+      "display": [
+        "Fridge, 37°F",
+        "Freezer, 0°F"
+      ]
+    },
+    {
+      "t": 4.0,
+      "action": "tap_power_cool_on"
+    },
+    {
+      "t": 7.0,
+      "hex": "421f0000040201d101030028220301f00401f0ffffffffff"
+    },
+    {
+      "t": 13.0,
+      "display": [
+        "Fridge, Power cool",
+        "Freezer, 0°F"
+      ]
+    },
+    {
+      "t": 16.0,
+      "action": "tap_power_cool_off_restore"
+    },
+    {
+      "t": 18.0,
+      "hex": "421f0000040103014d2201030028220301f00401f0ffffff"
+    },
+    {
+      "t": 23.0,
+      "display": [
+        "Fridge, 37°F",
+        "Freezer, 0°F"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+version: 2
+
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+    # requirements_test.txt and requirements_test_min.txt are both read. Only
+    # the two packages that select a Home Assistant release, and ruff, are
+    # tracked: every other pin follows from the Home Assistant release and is
+    # changed by hand together with it, as the comments in those files say.
+    allow:
+      - dependency-name: pytest-homeassistant
+      - dependency-name: pytest-homeassistant-custom-component
+      - dependency-name: ruff

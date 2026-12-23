@@ -1,0 +1,170 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "description": "Choose the Samsung appliance to set up. Only appliances that are currently broadcasting within Bluetooth range are listed, strongest signal first.",
+        "data": {
+          "address": "Appliance"
+        },
+        "data_description": {
+          "address": "The appliance type, the last four characters of its serial number when known, its signal strength and its Bluetooth address."
+        }
+      },
+      "bluetooth_confirm": {
+        "description": "Do you want to set up {name}?\n\nSignal strength: {rssi} dBm ({age} s ago)\nReceived by: {scanner}\nBluetooth address: {address}\n\nSamsung appliances broadcast to every Bluetooth receiver in range, so an appliance found here can belong to a neighbor. A signal weaker than about -80 dBm usually means the appliance is some distance away or behind walls. If the name ends in four characters in parentheses, they are the last four characters of the serial number on the appliance's label.",
+        "menu_options": {
+          "verify": "Check that it is yours first",
+          "add": "Add it now"
+        },
+        "menu_option_descriptions": {
+          "verify": "Operate the appliance while Home Assistant watches for the change.",
+          "add": "Skip the check."
+        }
+      },
+      "verify_failed": {
+        "title": "No change seen",
+        "description": "{name} did not report a change within {seconds} seconds.\n\nThe appliance found here may not be yours, the change may not have been received, or this model may not report it.",
+        "menu_options": {
+          "verify": "Try again",
+          "add": "Add it anyway"
+        }
+      }
+    },
+    "progress": {
+      "verify_refrigerator": "Open a door of your appliance now and leave it open until this step finishes (at most {seconds} seconds).\n\nWaiting for {name} to report a change.",
+      "verify_refrigerator_settings": "Change a temperature setting on your appliance now, or switch Power Cool or Power Freeze on or off.\n\nWaiting up to {seconds} seconds for {name} to report a change.",
+      "verify_laundry": "Start a cycle on your appliance now, or pause and resume a running one. On some models turning it on or off is reported too.\n\nWaiting up to {seconds} seconds for {name} to report a change.",
+      "verify_cooking": "If your appliance is cooking, stop it. Otherwise start it briefly and switch it off again when this step finishes.\n\nWaiting up to {seconds} seconds for {name} to report a change.",
+      "verify_microwave": "If your microwave is running, stop it. Otherwise put a cup of water inside and start it for a few seconds. Never run it empty.\n\nWaiting up to {seconds} seconds for {name} to report a change.",
+      "verify_air": "Turn your appliance on or off now.\n\nWaiting up to {seconds} seconds for {name} to report a change.",
+      "verify_vacuum": "Start or stop your robot vacuum now.\n\nWaiting up to {seconds} seconds for {name} to report a change."
+    },
+    "abort": {
+      "already_configured": "Device is already configured",
+      "already_in_progress": "Configuration flow is already in progress",
+      "no_devices_found": "No Samsung appliances were found within Bluetooth range",
+      "not_supported": "Device not supported"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "power_cool": {
+        "name": "Power Cool"
+      },
+      "power_freeze": {
+        "name": "Power Freeze"
+      },
+      "quick_control_alert": {
+        "name": "Quick Control popup"
+      },
+      "smart_control": {
+        "name": "Smart Control"
+      },
+      "cooking": {
+        "name": "Cooking"
+      },
+      "smartthings_onboarded": {
+        "name": "SmartThings onboarded"
+      }
+    },
+    "sensor": {
+      "fridge_temperature": {
+        "name": "Fridge temperature"
+      },
+      "freezer_temperature": {
+        "name": "Freezer temperature"
+      },
+      "flexzone_temperature": {
+        "name": "FlexZone temperature"
+      },
+      "operation_status": {
+        "name": "Operation status",
+        "state": {
+          "ready": "Ready",
+          "paused": "Paused",
+          "running": "Running"
+        }
+      },
+      "progress": {
+        "name": "Progress"
+      },
+      "remaining_time": {
+        "name": "Remaining time"
+      },
+      "cycle_phase": {
+        "name": "Cycle phase",
+        "state": {
+          "none": "None",
+          "delay_wash": "Delayed start",
+          "finished": "Finished"
+        }
+      },
+      "cooking_state": {
+        "name": "Cooking state",
+        "state": {
+          "standby": "Standby",
+          "cooking": "Cooking"
+        }
+      },
+      "cavity_type": {
+        "name": "Cavity type",
+        "state": {
+          "single_cavity": "Single cavity",
+          "multi_cavity": "Multiple cavities"
+        }
+      },
+      "vacuum_state": {
+        "name": "Vacuum state",
+        "state": {
+          "cleaning_available": "Ready to start",
+          "cleaning_active": "Cleaning",
+          "start_disabled": "Start unavailable",
+          "stop_disabled": "Stop unavailable"
+        }
+      },
+      "charging_state": {
+        "name": "Charging state",
+        "state": {
+          "return_to_charge_available": "Can return to charger",
+          "charging_or_docked": "Charging or docked"
+        }
+      },
+      "setup_id": {
+        "name": "Setup ID"
+      },
+      "wifi_mac": {
+        "name": "Hardware MAC address"
+      },
+      "device_type": {
+        "name": "Appliance type",
+        "state": {
+          "refrigerator": "Refrigerator",
+          "cube_refrigerator": "Cube refrigerator",
+          "kimchi_refrigerator": "Kimchi refrigerator",
+          "washer": "Washer",
+          "composite_device": "Washer dryer combo",
+          "dryer": "Dryer",
+          "air_dresser": "AirDresser",
+          "shoe_management_device": "Shoe care",
+          "microplastic_filter": "Microplastic filter",
+          "dishwasher": "Dishwasher",
+          "range": "Range",
+          "oven": "Oven",
+          "microwave": "Microwave",
+          "cook_top": "Cooktop",
+          "air_conditioner": "Air conditioner",
+          "system_air_conditioner": "System air conditioner",
+          "air_purifier": "Air purifier",
+          "air_purify_humidifier": "Air purifier humidifier",
+          "air_sensor": "Air sensor",
+          "dehumidifier": "Dehumidifier",
+          "hood": "Hood",
+          "robot_vacuum": "Robot vacuum",
+          "wine_cellar": "Wine cellar",
+          "water_purifier": "Water purifier"
+        }
+      }
+    }
+  }
+}

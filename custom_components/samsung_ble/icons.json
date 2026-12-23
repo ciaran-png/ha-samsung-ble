@@ -1,0 +1,86 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "power_cool": {
+        "default": "mdi:snowflake"
+      },
+      "power_freeze": {
+        "default": "mdi:snowflake-alert"
+      },
+      "quick_control_alert": {
+        "default": "mdi:cellphone-message"
+      },
+      "smart_control": {
+        "default": "mdi:remote"
+      },
+      "cooking": {
+        "default": "mdi:stove"
+      },
+      "smartthings_onboarded": {
+        "default": "mdi:cloud-check-outline"
+      }
+    },
+    "sensor": {
+      "fridge_temperature": {
+        "default": "mdi:fridge-outline"
+      },
+      "freezer_temperature": {
+        "default": "mdi:fridge-bottom"
+      },
+      "flexzone_temperature": {
+        "default": "mdi:fridge-variant-outline"
+      },
+      "operation_status": {
+        "default": "mdi:state-machine",
+        "state": {
+          "paused": "mdi:pause-circle-outline",
+          "running": "mdi:play-circle-outline"
+        }
+      },
+      "progress": {
+        "default": "mdi:progress-clock"
+      },
+      "remaining_time": {
+        "default": "mdi:timer-sand"
+      },
+      "cycle_phase": {
+        "default": "mdi:rotate-3d-variant",
+        "state": {
+          "delay_wash": "mdi:timer-play-outline",
+          "finished": "mdi:check-circle-outline"
+        }
+      },
+      "cooking_state": {
+        "default": "mdi:stove",
+        "state": {
+          "standby": "mdi:power-standby"
+        }
+      },
+      "cavity_type": {
+        "default": "mdi:toaster-oven"
+      },
+      "vacuum_state": {
+        "default": "mdi:robot-vacuum",
+        "state": {
+          "start_disabled": "mdi:robot-vacuum-off",
+          "stop_disabled": "mdi:robot-vacuum-alert"
+        }
+      },
+      "charging_state": {
+        "default": "mdi:home-import-outline",
+        "state": {
+          "charging_or_docked": "mdi:battery-charging"
+        }
+      },
+      "setup_id": {
+        "default": "mdi:identifier"
+      },
+      "wifi_mac": {
+        "default": "mdi:wifi"
+      },
+      "device_type": {
+        "default": "mdi:shape-outline"
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "domain": "samsung_ble",
+  "name": "Samsung Appliances BLE",
+  "bluetooth": [
+    {
+      "connectable": false,
+      "manufacturer_id": 117,
+      "manufacturer_data_start": [66, 31]
+    },
+    {
+      "connectable": false,
+      "manufacturer_id": 117,
+      "manufacturer_data_start": [66, 12]
+    }
+  ],
+  "codeowners": ["@ciaran-png"],
+  "config_flow": true,
+  "dependencies": ["bluetooth_adapters"],
+  "documentation": "https://github.com/ciaran-png/ha-samsung-ble",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/ciaran-png/ha-samsung-ble/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

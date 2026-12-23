@@ -1,0 +1,50 @@
+{
+  "appliance": "Samsung RF25C5551SR/AA French Door Refrigerator",
+  "captured": "2026-12-22",
+  "source": "captures/power-freeze-raw.log",
+  "description": "Power Freeze switched on in the SmartThings app and switched off again. The probe logged every change of the 421f status frame once (de-duplicated, timed to the second, without signal strength) and what the app displayed for the two compartments before, during and after. 't' is seconds from the first log line. No identity frame, and so no Bluetooth address, was logged.",
+  "local_name": "Fridge",
+  "events": [
+    {
+      "t": 0.0,
+      "display": [
+        "Fridge, 37°F",
+        "Freezer, 0°F"
+      ]
+    },
+    {
+      "t": 5.0,
+      "hex": "421f0000040103014d2201030028220301f00401f0ffffff"
+    },
+    {
+      "t": 5.0,
+      "action": "tap_power_freeze_on"
+    },
+    {
+      "t": 15.0,
+      "display": [
+        "Fridge, 37°F",
+        "Freezer, Power freeze"
+      ]
+    },
+    {
+      "t": 19.0,
+      "action": "tap_power_freeze_off_restore"
+    },
+    {
+      "t": 19.0,
+      "hex": "421f0000040103014d220201d00301f00401f0ffffffffff"
+    },
+    {
+      "t": 22.0,
+      "hex": "421f0000040103014d2201030028220301f00401f0ffffff"
+    },
+    {
+      "t": 27.0,
+      "display": [
+        "Fridge, 37°F",
+        "Freezer, 0°F"
+      ]
+    }
+  ]
+}
