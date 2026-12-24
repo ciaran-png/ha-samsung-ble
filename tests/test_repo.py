@@ -672,7 +672,7 @@ def test_license_is_mit() -> None:
     """The repository is released under the MIT license."""
     text = (REPO / "LICENSE").read_text(encoding="utf-8")
     assert text.startswith("MIT License\n")
-    assert "Copyright (c) 2026 ha-samsung-ble contributors" in text
+    assert "Copyright (c) 2026 Ciarán Trevino" in text
 
 
 @pytest.mark.parametrize(
