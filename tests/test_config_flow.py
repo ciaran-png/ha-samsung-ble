@@ -297,7 +297,7 @@ def _label(title: str, address: str = FRIDGE_ADDRESS, rssi: int = -60) -> str:
     return f"{title} ({rssi} dBm, {address})"
 
 
-FRIDGE_LABEL = _label("Samsung Refrigerator (231A)")
+FRIDGE_LABEL = _label("Samsung Refrigerator (7C4E)")
 
 
 def _flow_delay(name: str, value: float) -> Any:
@@ -752,25 +752,25 @@ def _operated(*payloads: bytes) -> Any:
     [
         pytest.param(
             FRIDGE_IDLE_WITH_SCAN_RSP,
-            "Samsung Refrigerator (231A)",
+            "Samsung Refrigerator (7C4E)",
             0x00,
-            "231A",
+            "7C4E",
             id="fridge_with_scan_response",
         ),
         pytest.param(
             FRIDGE_DOOR_OPEN_WITH_SCAN_RSP,
-            "Samsung Refrigerator (231A)",
+            "Samsung Refrigerator (7C4E)",
             0x00,
-            "231A",
+            "7C4E",
             id="fridge_door_open_with_scan_response",
         ),
         pytest.param(FRIDGE_IDLE, "Samsung Refrigerator", 0x00, None, id="fridge"),
         pytest.param(WASHER_RUNNING, "Samsung Washer", 0x20, None, id="washer"),
         pytest.param(
             WASHER_RUNNING + SCAN_RSP,
-            "Samsung Washer (231A)",
+            "Samsung Washer (7C4E)",
             0x20,
-            "231A",
+            "7C4E",
             id="washer_with_scan_response",
         ),
         pytest.param(
@@ -833,9 +833,9 @@ async def test_bluetooth_discovery_from_status_frame(
         pytest.param(HOOD_STATUS, "Samsung Hood", 0x78, None, id="hood"),
         pytest.param(
             HOOD_STATUS + SCAN_RSP,
-            "Samsung Hood (231A)",
+            "Samsung Hood (7C4E)",
             0x78,
-            "231A",
+            "7C4E",
             id="hood_with_scan_response",
         ),
         pytest.param(
@@ -903,8 +903,8 @@ async def test_plain_confirmation_is_marked_only_where_mark_exists(
         pytest.param(FRIDGE_420C, "Samsung Appliance", None, id="identity"),
         pytest.param(
             FRIDGE_420C_WITH_SCAN_RSP,
-            "Samsung Appliance (231A)",
-            "231A",
+            "Samsung Appliance (7C4E)",
+            "7C4E",
             id="identity_with_scan_response",
         ),
     ],
@@ -949,7 +949,7 @@ async def test_menu_is_shown_again_when_reopened(hass: HomeAssistant) -> None:
     reopened = await _async_show(hass, flow_id)
 
     _assert_menu(
-        reopened, "bluetooth_confirm", _placeholders("Samsung Refrigerator (231A)")
+        reopened, "bluetooth_confirm", _placeholders("Samsung Refrigerator (7C4E)")
     )
     assert reopened["flow_id"] == flow_id
     assert hass.config_entries.async_entries(DOMAIN) == []
@@ -1301,7 +1301,7 @@ async def test_check_adds_appliance_once_it_was_operated(
     progressed = async_capture_events(hass, EVENT_DATA_ENTRY_FLOW_PROGRESSED)
     result = await _async_start_discovery(hass, FRIDGE_IDLE_WITH_SCAN_RSP)
     flow_id = result["flow_id"]
-    shown = _placeholders("Samsung Refrigerator (231A)")
+    shown = _placeholders("Samsung Refrigerator (7C4E)")
     _assert_menu(result, "bluetooth_confirm", shown)
     # The flow has followed the appliance since it found it.
     assert len(listeners) == 1
@@ -1355,9 +1355,9 @@ async def test_check_adds_appliance_once_it_was_operated(
 
     entry = _assert_entry(
         result,
-        title="Samsung Refrigerator (231A)",
+        title="Samsung Refrigerator (7C4E)",
         device_type=0x00,
-        serial_tail="231A",
+        serial_tail="7C4E",
     )
     assert hass.config_entries.async_entries(DOMAIN) == [entry]
     assert _flows(hass) == []
@@ -1479,16 +1479,16 @@ async def test_check_keeps_what_it_learns_about_appliance(hass: HomeAssistant) -
     assert not check.done()
     result = await _async_show(hass, flow_id)
     _assert_progress(
-        result, "verify_refrigerator", _placeholders("Samsung Refrigerator (231A)")
+        result, "verify_refrigerator", _placeholders("Samsung Refrigerator (7C4E)")
     )
     await _async_deliver(hass, FRIDGE_DOOR_OPEN)
 
     result = await _async_finish_check(hass, flow_id, check)
     _assert_entry(
         result,
-        title="Samsung Refrigerator (231A)",
+        title="Samsung Refrigerator (7C4E)",
         device_type=0x00,
-        serial_tail="231A",
+        serial_tail="7C4E",
     )
 
 
@@ -1532,12 +1532,12 @@ async def test_discovered_appliance_is_checked_and_sets_up(hass: HomeAssistant) 
     flow_id = flows[0]["flow_id"]
     result = await _async_show(hass, flow_id)
     _assert_menu(
-        result, "bluetooth_confirm", _placeholders("Samsung Refrigerator (231A)")
+        result, "bluetooth_confirm", _placeholders("Samsung Refrigerator (7C4E)")
     )
 
     result = await _async_start_check(hass, flow_id)
     _assert_progress(
-        result, "verify_refrigerator", _placeholders("Samsung Refrigerator (231A)")
+        result, "verify_refrigerator", _placeholders("Samsung Refrigerator (7C4E)")
     )
     check = _check_task(hass, flow_id)
     await _async_deliver(hass, FRIDGE_420C, FRIDGE_IDLE, FRIDGE_420C)
@@ -1547,9 +1547,9 @@ async def test_discovered_appliance_is_checked_and_sets_up(hass: HomeAssistant) 
     result = await _async_finish_check(hass, flow_id, check)
     entry = _assert_entry(
         result,
-        title="Samsung Refrigerator (231A)",
+        title="Samsung Refrigerator (7C4E)",
         device_type=0x00,
-        serial_tail="231A",
+        serial_tail="7C4E",
     )
 
     # The appliance keeps broadcasting; it is not discovered a second time.
@@ -1747,7 +1747,7 @@ async def test_check_compares_with_state_flow_heard_last(
         pytest.param(
             FRIDGE_IDLE,
             [FRIDGE_420C, SCAN_RSP, FRIDGE_420C_WITH_SCAN_RSP, OTHER_420C, SCAN_RSP],
-            "Samsung Refrigerator (231A)",
+            "Samsung Refrigerator (7C4E)",
             id="identity_frames_and_scan_responses",
         ),
         pytest.param(
@@ -1761,7 +1761,7 @@ async def test_check_compares_with_state_flow_heard_last(
                 FRIDGE_420C_WITH_SCAN_RSP,
                 FRIDGE_IDLE,
             ],
-            "Samsung Refrigerator (231A)",
+            "Samsung Refrigerator (7C4E)",
             id="same_status_frame_again_and_again",
         ),
         pytest.param(
@@ -1842,7 +1842,7 @@ async def test_check_does_not_pass(
                 FRIDGE_DOOR_OPEN,
                 FRIDGE_DOOR_OPEN_WITH_SCAN_RSP,
             ],
-            "Samsung Refrigerator (231A)",
+            "Samsung Refrigerator (7C4E)",
             id="door_opened",
         ),
         pytest.param(
@@ -2185,15 +2185,15 @@ async def test_failed_check_can_be_overruled(hass: HomeAssistant) -> None:
     flow_id = result["flow_id"]
     await _async_start_check(hass, flow_id)
     result = await _async_time_out(hass, flow_id, _check_task(hass, flow_id))
-    _assert_menu(result, "verify_failed", _placeholders("Samsung Refrigerator (231A)"))
+    _assert_menu(result, "verify_failed", _placeholders("Samsung Refrigerator (7C4E)"))
 
     result = await _async_add(hass, flow_id)
 
     entry = _assert_entry(
         result,
-        title="Samsung Refrigerator (231A)",
+        title="Samsung Refrigerator (7C4E)",
         device_type=0x00,
-        serial_tail="231A",
+        serial_tail="7C4E",
     )
     assert hass.config_entries.async_entries(DOMAIN) == [entry]
     assert _flows(hass) == []
@@ -2271,9 +2271,9 @@ async def test_adding_appliance_elsewhere_stops_check(
 
     entry = _assert_entry(
         result,
-        title="Samsung Refrigerator (231A)",
+        title="Samsung Refrigerator (7C4E)",
         device_type=0x00,
-        serial_tail="231A",
+        serial_tail="7C4E",
         source=SOURCE_USER,
     )
     assert check.cancelled()
@@ -2443,7 +2443,7 @@ async def test_flow_follows_appliance_until_it_ends(
     result = await _async_show(hass, flow_id)
     shown = result["description_placeholders"]
     assert shown is not None
-    assert shown["name"].endswith(" (231A)")
+    assert shown["name"].endswith(" (7C4E)")
     # Showing a step, with or without a wait, is done on that listener.
     assert len(listeners) == 1
     listeners[0].assert_not_called()
@@ -2482,10 +2482,10 @@ async def test_user_flow_follows_appliance_once_it_is_chosen(
     _assert_menu(
         result,
         "bluetooth_confirm",
-        _placeholders("Samsung Refrigerator (231A)", rssi="-71"),
+        _placeholders("Samsung Refrigerator (7C4E)", rssi="-71"),
     )
     assert _flows(hass)[0]["context"]["title_placeholders"] == {
-        "name": "Samsung Refrigerator (231A)"
+        "name": "Samsung Refrigerator (7C4E)"
     }
     assert len(listeners) == 2
     listeners[1].assert_not_called()
@@ -2502,9 +2502,9 @@ async def test_user_flow_follows_appliance_once_it_is_chosen(
 
     _assert_entry(
         result,
-        title="Samsung Refrigerator (231A)",
+        title="Samsung Refrigerator (7C4E)",
         device_type=0x00,
-        serial_tail="231A",
+        serial_tail="7C4E",
         source=SOURCE_USER,
     )
     listeners[1].assert_called_once_with()
@@ -2578,7 +2578,7 @@ async def test_user_flow_follows_appliance_once_when_it_is_chosen_again(
         result = await chosen
 
     _assert_menu(
-        result, "bluetooth_confirm", _placeholders("Samsung Refrigerator (231A)")
+        result, "bluetooth_confirm", _placeholders("Samsung Refrigerator (7C4E)")
     )
     await _async_add(hass, flow_id)
     listeners[1].assert_called_once_with()
@@ -2604,7 +2604,7 @@ async def test_wait_takes_in_advertisements_that_arrive_together(
 
     assert spy.timeouts == [ADVERTISEMENT_WAIT_TIMEOUT]
     _assert_menu(
-        result, "bluetooth_confirm", _placeholders("Samsung Refrigerator (231A)")
+        result, "bluetooth_confirm", _placeholders("Samsung Refrigerator (7C4E)")
     )
     assert _errors(caplog) == []
 
@@ -2782,9 +2782,9 @@ async def test_submitted_confirmation_adds_appliance_that_can_be_checked_by_now(
 
     _assert_entry(
         result,
-        title="Samsung Refrigerator (231A)",
+        title="Samsung Refrigerator (7C4E)",
         device_type=0x00,
-        serial_tail="231A",
+        serial_tail="7C4E",
     )
 
 
@@ -2873,8 +2873,8 @@ def test_operated_state_remembers_temperature_behind_mode_icon() -> None:
             FRIDGE_420C,
             SERIAL_TAIL_GRACE,
             [FRIDGE_IDLE_WITH_SCAN_RSP],
-            "Samsung Refrigerator (231A)",
-            "231A",
+            "Samsung Refrigerator (7C4E)",
+            "7C4E",
             [ADVERTISEMENT_WAIT_TIMEOUT],
             id="identity_then_status_with_scan_response",
         ),
@@ -2882,8 +2882,8 @@ def test_operated_state_remembers_temperature_behind_mode_icon() -> None:
             FRIDGE_420C_WITH_SCAN_RSP,
             SERIAL_TAIL_GRACE,
             [FRIDGE_IDLE],
-            "Samsung Refrigerator (231A)",
-            "231A",
+            "Samsung Refrigerator (7C4E)",
+            "7C4E",
             [ADVERTISEMENT_WAIT_TIMEOUT],
             id="identity_with_scan_response_then_status",
         ),
@@ -2900,8 +2900,8 @@ def test_operated_state_remembers_temperature_behind_mode_icon() -> None:
             FRIDGE_420C,
             SERIAL_TAIL_GRACE,
             [SCAN_RSP, FRIDGE_IDLE],
-            "Samsung Refrigerator (231A)",
-            "231A",
+            "Samsung Refrigerator (7C4E)",
+            "7C4E",
             [ADVERTISEMENT_WAIT_TIMEOUT],
             id="identity_then_bare_scan_response_then_status",
         ),
@@ -2909,8 +2909,8 @@ def test_operated_state_remembers_temperature_behind_mode_icon() -> None:
             FRIDGE_420C,
             SERIAL_TAIL_GRACE,
             [FRIDGE_IDLE, FRIDGE_420C, SCAN_RSP],
-            "Samsung Refrigerator (231A)",
-            "231A",
+            "Samsung Refrigerator (7C4E)",
+            "7C4E",
             [ADVERTISEMENT_WAIT_TIMEOUT, SERIAL_TAIL_GRACE],
             id="identity_then_status_then_scan_response_within_grace_period",
         ),
@@ -2918,8 +2918,8 @@ def test_operated_state_remembers_temperature_behind_mode_icon() -> None:
             FRIDGE_IDLE,
             SERIAL_TAIL_GRACE,
             [SCAN_RSP],
-            "Samsung Refrigerator (231A)",
-            "231A",
+            "Samsung Refrigerator (7C4E)",
+            "7C4E",
             [SERIAL_TAIL_GRACE],
             id="status_then_bare_scan_response",
         ),
@@ -2927,8 +2927,8 @@ def test_operated_state_remembers_temperature_behind_mode_icon() -> None:
             FRIDGE_IDLE,
             SERIAL_TAIL_GRACE,
             [FRIDGE_420C, FRIDGE_DOOR_OPEN, FRIDGE_420C_WITH_SCAN_RSP],
-            "Samsung Refrigerator (231A)",
-            "231A",
+            "Samsung Refrigerator (7C4E)",
+            "7C4E",
             [SERIAL_TAIL_GRACE],
             id="status_then_frames_without_serial_then_scan_response",
         ),
@@ -3000,15 +3000,15 @@ async def test_bluetooth_discovery_gives_up_on_status_frame(
     flows = _flows(hass)
     assert len(flows) == 1
     assert flows[0]["context"]["title_placeholders"] == {
-        "name": "Samsung Appliance (231A)"
+        "name": "Samsung Appliance (7C4E)"
     }
     result = await _async_show(hass, flows[0]["flow_id"])
-    _assert_confirm_form(result, _placeholders("Samsung Appliance (231A)"))
+    _assert_confirm_form(result, _placeholders("Samsung Appliance (7C4E)"))
 
     result = await _async_confirm(hass, flows[0]["flow_id"])
 
     _assert_entry(
-        result, title="Samsung Appliance (231A)", device_type=None, serial_tail="231A"
+        result, title="Samsung Appliance (7C4E)", device_type=None, serial_tail="7C4E"
     )
 
 
@@ -3066,7 +3066,7 @@ async def test_bluetooth_discovery_gives_up_on_serial_tail_sooner(
     [
         pytest.param(
             FRIDGE_420C,
-            "Samsung Appliance (231A)",
+            "Samsung Appliance (7C4E)",
             None,
             FlowResultType.FORM,
             {},
@@ -3074,7 +3074,7 @@ async def test_bluetooth_discovery_gives_up_on_serial_tail_sooner(
         ),
         pytest.param(
             FRIDGE_IDLE,
-            "Samsung Refrigerator (231A)",
+            "Samsung Refrigerator (7C4E)",
             0x00,
             FlowResultType.MENU,
             {"next_step_id": "add"},
@@ -3108,7 +3108,7 @@ async def test_bluetooth_discovery_frame_hidden_behind_scan_response(
     )
     await hass.async_block_till_done()
 
-    _assert_entry(result, title=title, device_type=device_type, serial_tail="231A")
+    _assert_entry(result, title=title, device_type=device_type, serial_tail="7C4E")
 
 
 async def test_confirm_listens_again_when_reopened_without_status_frame(
@@ -3146,9 +3146,9 @@ async def test_confirm_listens_again_when_reopened_without_status_frame(
         result = await reopened
 
     assert spy.timeouts == [ADVERTISEMENT_WAIT_TIMEOUT, REOPEN_WAIT_TIMEOUT]
-    _assert_confirm_form(result, _placeholders("Samsung Appliance (231A)"))
+    _assert_confirm_form(result, _placeholders("Samsung Appliance (7C4E)"))
     context = _flows(hass)[0]["context"]
-    assert context["title_placeholders"] == {"name": "Samsung Appliance (231A)"}
+    assert context["title_placeholders"] == {"name": "Samsung Appliance (7C4E)"}
     _assert_marked_confirm_only(context)
     # Whoever lists the discoveries is told about the better name.
     assert [event.data for event in progressed] == [
@@ -3168,7 +3168,7 @@ async def test_confirm_listens_again_when_reopened_without_status_frame(
         _async_elapse(hass, REOPEN_WAIT_TIMEOUT)
         result = await reopened
     assert spy.timeouts == [REOPEN_WAIT_TIMEOUT]
-    _assert_confirm_form(result, _placeholders("Samsung Appliance (231A)"))
+    _assert_confirm_form(result, _placeholders("Samsung Appliance (7C4E)"))
     assert len(progressed) == 1
 
     # Confirming does not wait for the appliance once more.
@@ -3176,7 +3176,7 @@ async def test_confirm_listens_again_when_reopened_without_status_frame(
         result = await _async_confirm(hass, flow_id)
     assert spy.timeouts == []
     _assert_entry(
-        result, title="Samsung Appliance (231A)", device_type=None, serial_tail="231A"
+        result, title="Samsung Appliance (7C4E)", device_type=None, serial_tail="7C4E"
     )
 
 
@@ -3186,8 +3186,8 @@ async def test_confirm_listens_again_when_reopened_without_status_frame(
         pytest.param([FRIDGE_IDLE], "Samsung Refrigerator", None, id="status"),
         pytest.param(
             [SCAN_RSP, FRIDGE_420C, FRIDGE_DOOR_OPEN],
-            "Samsung Refrigerator (231A)",
-            "231A",
+            "Samsung Refrigerator (7C4E)",
+            "7C4E",
             id="scan_response_then_status",
         ),
     ],
@@ -3397,16 +3397,16 @@ async def test_bluetooth_discovery_of_other_identity_without_status_frame(
         pytest.param(
             OTHER_420C + SCAN_RSP,
             [OTHER_420C, FRIDGE_DOOR_OPEN],
-            "Samsung Refrigerator (231A)",
-            "231A",
+            "Samsung Refrigerator (7C4E)",
+            "7C4E",
             [ADVERTISEMENT_WAIT_TIMEOUT],
             id="identity_with_scan_response_then_status",
         ),
         pytest.param(
             OTHER_420C,
             [SCAN_RSP, WASHER_RUNNING + SCAN_RSP],
-            "Samsung Washer (231A)",
-            "231A",
+            "Samsung Washer (7C4E)",
+            "7C4E",
             [ADVERTISEMENT_WAIT_TIMEOUT],
             id="status_with_scan_response",
         ),
@@ -3597,13 +3597,13 @@ async def test_bluetooth_discovery_of_appliance_added_while_waiting(
         pytest.param(FRIDGE_IDLE, "Samsung Refrigerator", id="status"),
         pytest.param(
             FRIDGE_IDLE_WITH_SCAN_RSP,
-            "Samsung Refrigerator (231A)",
+            "Samsung Refrigerator (7C4E)",
             id="status_with_scan_response",
         ),
         pytest.param(FRIDGE_420C, "Samsung Appliance", id="identity"),
         pytest.param(
             FRIDGE_420C_WITH_SCAN_RSP,
-            "Samsung Appliance (231A)",
+            "Samsung Appliance (7C4E)",
             id="identity_with_scan_response",
         ),
         pytest.param(WASHER_RUNNING, "Samsung Washer", id="washer"),
@@ -3767,9 +3767,9 @@ async def test_discovered_appliance_sets_up(hass: HomeAssistant) -> None:
 
     entry = _assert_entry(
         result,
-        title="Samsung Refrigerator (231A)",
+        title="Samsung Refrigerator (7C4E)",
         device_type=0x00,
-        serial_tail="231A",
+        serial_tail="7C4E",
     )
 
     # The appliance keeps broadcasting; it is not discovered a second time.
@@ -3894,7 +3894,7 @@ async def test_user_step_lists_supported_unconfigured_appliances(
 
     # Choosing an appliance does not add it yet.
     _assert_menu(
-        result, "bluetooth_confirm", _placeholders("Samsung Refrigerator (231A)")
+        result, "bluetooth_confirm", _placeholders("Samsung Refrigerator (7C4E)")
     )
     assert hass.config_entries.async_entries(DOMAIN) == [oven]
 
@@ -3902,9 +3902,9 @@ async def test_user_step_lists_supported_unconfigured_appliances(
 
     entry = _assert_entry(
         result,
-        title="Samsung Refrigerator (231A)",
+        title="Samsung Refrigerator (7C4E)",
         device_type=0x00,
-        serial_tail="231A",
+        serial_tail="7C4E",
         source=SOURCE_USER,
     )
     assert hass.config_entries.async_entries(DOMAIN) == [oven, entry]
@@ -3948,7 +3948,7 @@ async def test_user_step_lists_strongest_signal_first(hass: HomeAssistant) -> No
     assert result["step_id"] == "user"
     # Appliances that are heard equally well stay in the order they were found.
     assert list(_choices(result).items()) == [
-        (FRIDGE_ADDRESS, _label("Samsung Refrigerator (231A)", rssi=-45)),
+        (FRIDGE_ADDRESS, _label("Samsung Refrigerator (7C4E)", rssi=-45)),
         (WASHER_ADDRESS, _label("Samsung Washer", WASHER_ADDRESS, -70)),
         (NEIGHBOR_ADDRESS, _label("Samsung Air Purifier", NEIGHBOR_ADDRESS, -70)),
         (OVEN_ADDRESS, _label("Samsung Oven", OVEN_ADDRESS, -93)),
@@ -4007,7 +4007,7 @@ async def test_user_step_shows_how_chosen_appliance_is_received(
 
     result = await _async_start_user_flow(hass)
     assert _choices(result) == {
-        FRIDGE_ADDRESS: _label("Samsung Refrigerator (231A)", rssi=-55)
+        FRIDGE_ADDRESS: _label("Samsung Refrigerator (7C4E)", rssi=-55)
     }
     result = await hass.config_entries.flow.async_configure(
         result["flow_id"], user_input={CONF_ADDRESS: FRIDGE_ADDRESS}
@@ -4016,7 +4016,7 @@ async def test_user_step_shows_how_chosen_appliance_is_received(
     _assert_menu(
         result,
         "bluetooth_confirm",
-        _placeholders("Samsung Refrigerator (231A)", rssi="-55", scanner=kitchen.name),
+        _placeholders("Samsung Refrigerator (7C4E)", rssi="-55", scanner=kitchen.name),
     )
 
 
@@ -4028,9 +4028,9 @@ async def test_user_step_shows_how_chosen_appliance_is_received(
     [
         pytest.param(
             FRIDGE_IDLE_WITH_SCAN_RSP,
-            "Samsung Refrigerator (231A)",
+            "Samsung Refrigerator (7C4E)",
             0x00,
-            "231A",
+            "7C4E",
             id="status_with_scan_response",
         ),
         pytest.param(FRIDGE_IDLE, "Samsung Refrigerator", 0x00, None, id="status"),
@@ -4078,17 +4078,17 @@ async def test_user_step_offers_check(
         pytest.param(
             FRIDGE_420C_WITH_SCAN_RSP,
             {},
-            "Samsung Appliance (231A)",
+            "Samsung Appliance (7C4E)",
             None,
-            "231A",
+            "7C4E",
             id="identity_with_scan_response",
         ),
         pytest.param(
             SCAN_RSP,
             {"raw": _raw_with_scan_response(FRIDGE_420C)},
-            "Samsung Appliance (231A)",
+            "Samsung Appliance (7C4E)",
             None,
-            "231A",
+            "7C4E",
             id="identity_hidden_behind_scan_response",
         ),
         pytest.param(
@@ -4143,7 +4143,7 @@ async def test_user_step_checks_chosen_appliance(hass: HomeAssistant) -> None:
     result = await hass.config_entries.flow.async_configure(
         flow_id, user_input={CONF_ADDRESS: FRIDGE_ADDRESS}
     )
-    shown = _placeholders("Samsung Refrigerator (231A)")
+    shown = _placeholders("Samsung Refrigerator (7C4E)")
     _assert_menu(result, "bluetooth_confirm", shown)
 
     result = await _async_start_check(hass, flow_id)
@@ -4157,9 +4157,9 @@ async def test_user_step_checks_chosen_appliance(hass: HomeAssistant) -> None:
     result = await _async_finish_check(hass, flow_id, check)
     entry = _assert_entry(
         result,
-        title="Samsung Refrigerator (231A)",
+        title="Samsung Refrigerator (7C4E)",
         device_type=0x00,
-        serial_tail="231A",
+        serial_tail="7C4E",
         source=SOURCE_USER,
     )
     assert hass.config_entries.async_entries(DOMAIN) == [entry]
@@ -4213,7 +4213,7 @@ async def test_user_step_last_frame_is_identity(hass: HomeAssistant) -> None:
 
     # Without a listening window only the identity frame is known.
     assert result["type"] is FlowResultType.FORM
-    assert _choices(result) == {FRIDGE_ADDRESS: _label("Samsung Appliance (231A)")}
+    assert _choices(result) == {FRIDGE_ADDRESS: _label("Samsung Appliance (7C4E)")}
 
 
 async def test_user_step_lists_appliance_with_other_identity(
@@ -4260,7 +4260,7 @@ async def test_user_step_listens_for_status_frame(hass: HomeAssistant) -> None:
     assert result["step_id"] == "user"
     # The signal strength is that of the advertisement heard last.
     assert _choices(result) == {
-        FRIDGE_ADDRESS: _label("Samsung Refrigerator (231A)", rssi=-48)
+        FRIDGE_ADDRESS: _label("Samsung Refrigerator (7C4E)", rssi=-48)
     }
 
     result = await hass.config_entries.flow.async_configure(
@@ -4269,15 +4269,15 @@ async def test_user_step_listens_for_status_frame(hass: HomeAssistant) -> None:
     _assert_menu(
         result,
         "bluetooth_confirm",
-        _placeholders("Samsung Refrigerator (231A)", rssi="-48"),
+        _placeholders("Samsung Refrigerator (7C4E)", rssi="-48"),
     )
     result = await _async_add(hass, result["flow_id"])
 
     _assert_entry(
         result,
-        title="Samsung Refrigerator (231A)",
+        title="Samsung Refrigerator (7C4E)",
         device_type=0x00,
-        serial_tail="231A",
+        serial_tail="7C4E",
         source=SOURCE_USER,
     )
 
@@ -4326,7 +4326,7 @@ async def test_user_step_lists_appliances_first_heard_while_listening(
 
     assert result["type"] is FlowResultType.FORM
     assert list(_choices(result).items()) == [
-        (FRIDGE_ADDRESS, _label("Samsung Refrigerator (231A)", rssi=-52)),
+        (FRIDGE_ADDRESS, _label("Samsung Refrigerator (7C4E)", rssi=-52)),
         (WASHER_ADDRESS, _label("Samsung Washer", WASHER_ADDRESS, -77)),
     ]
 
@@ -4381,9 +4381,9 @@ async def test_user_step_replaces_discovery_in_progress(hass: HomeAssistant) -> 
 
     _assert_entry(
         result,
-        title="Samsung Refrigerator (231A)",
+        title="Samsung Refrigerator (7C4E)",
         device_type=0x00,
-        serial_tail="231A",
+        serial_tail="7C4E",
         source=SOURCE_USER,
     )
     assert len(hass.config_entries.async_entries(DOMAIN)) == 1
@@ -4410,9 +4410,9 @@ async def test_user_step_sets_up_ignored_appliance(hass: HomeAssistant) -> None:
 
     entry = _assert_entry(
         result,
-        title="Samsung Refrigerator (231A)",
+        title="Samsung Refrigerator (7C4E)",
         device_type=0x00,
-        serial_tail="231A",
+        serial_tail="7C4E",
         source=SOURCE_USER,
     )
     assert hass.config_entries.async_entries(DOMAIN) == [entry]
@@ -4425,7 +4425,7 @@ async def test_user_step_listens_for_status_frame_of_chosen_appliance(
     await _async_inject(hass, FRIDGE_420C_WITH_SCAN_RSP)
     result = await _async_start_user_flow(hass)
     flow_id = result["flow_id"]
-    assert _choices(result) == {FRIDGE_ADDRESS: _label("Samsung Appliance (231A)")}
+    assert _choices(result) == {FRIDGE_ADDRESS: _label("Samsung Appliance (7C4E)")}
 
     with (
         _flow_delay("ADVERTISEMENT_WAIT_TIMEOUT", ADVERTISEMENT_WAIT_TIMEOUT),
@@ -4449,14 +4449,14 @@ async def test_user_step_listens_for_status_frame_of_chosen_appliance(
     # without reporting a status frame: the wait is that of a discovery.
     assert spy.timeouts == [ADVERTISEMENT_WAIT_TIMEOUT]
     _assert_menu(
-        result, "bluetooth_confirm", _placeholders("Samsung Refrigerator (231A)")
+        result, "bluetooth_confirm", _placeholders("Samsung Refrigerator (7C4E)")
     )
     result = await _async_add(hass, flow_id)
     _assert_entry(
         result,
-        title="Samsung Refrigerator (231A)",
+        title="Samsung Refrigerator (7C4E)",
         device_type=0x00,
-        serial_tail="231A",
+        serial_tail="7C4E",
         source=SOURCE_USER,
     )
 
@@ -4497,13 +4497,13 @@ async def test_user_step_gives_up_on_status_frame_of_chosen_appliance(
         assert await refreshed == result
 
     assert spy.timeouts == [ADVERTISEMENT_WAIT_TIMEOUT, REOPEN_WAIT_TIMEOUT]
-    _assert_confirm_form(result, _placeholders("Samsung Appliance (231A)"))
+    _assert_confirm_form(result, _placeholders("Samsung Appliance (7C4E)"))
     result = await _async_confirm(hass, flow_id)
     _assert_entry(
         result,
-        title="Samsung Appliance (231A)",
+        title="Samsung Appliance (7C4E)",
         device_type=None,
-        serial_tail="231A",
+        serial_tail="7C4E",
         source=SOURCE_USER,
     )
 
@@ -4530,9 +4530,9 @@ async def test_user_step_of_appliance_added_while_waiting(
         result = await _async_confirm(hass, discovery_id)
         entry = _assert_entry(
             result,
-            title="Samsung Appliance (231A)",
+            title="Samsung Appliance (7C4E)",
             device_type=None,
-            serial_tail="231A",
+            serial_tail="7C4E",
         )
 
         # Home Assistant ended the other flow with that. Its wait is over at
@@ -4586,7 +4586,7 @@ async def test_user_step_takes_in_frame_heard_since_picker_scanned(
     _assert_menu(
         result,
         "bluetooth_confirm",
-        _placeholders("Samsung Refrigerator (231A)", age=str(int(age))),
+        _placeholders("Samsung Refrigerator (7C4E)", age=str(int(age))),
     )
     await _async_start_check(hass, flow_id)
     check = _check_task(hass, flow_id)
@@ -4599,9 +4599,9 @@ async def test_user_step_takes_in_frame_heard_since_picker_scanned(
     result = await _async_finish_check(hass, flow_id, check)
     _assert_entry(
         result,
-        title="Samsung Refrigerator (231A)",
+        title="Samsung Refrigerator (7C4E)",
         device_type=0x00,
-        serial_tail="231A",
+        serial_tail="7C4E",
         source=SOURCE_USER,
     )
 
@@ -4744,7 +4744,7 @@ async def test_owner_passes_check_started_at_any_time_through_proxy(
         result,
         "verify_refrigerator",
         _placeholders(
-            "Samsung Refrigerator (231A)",
+            "Samsung Refrigerator (7C4E)",
             rssi=str(earlier[-1]["rssi"]),
             age=str(int(start - earlier[-1]["t"])),
         ),
@@ -4768,9 +4768,9 @@ async def test_owner_passes_check_started_at_any_time_through_proxy(
     result = await _async_finish_check(hass, flow_id, check)
     _assert_entry(
         result,
-        title="Samsung Refrigerator (231A)",
+        title="Samsung Refrigerator (7C4E)",
         device_type=0x00,
-        serial_tail="231A",
+        serial_tail="7C4E",
     )
 
 

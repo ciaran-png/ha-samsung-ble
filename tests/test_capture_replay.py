@@ -278,7 +278,7 @@ async def test_replay_door_capture(hass: HomeAssistant) -> None:
     assert (cycles, unpaired) == (3, 0)
     assert len(frames) > 400
     entry = await setup_entry(hass)
-    recorder = record_states(hass, "samsung_refrigerator_231a")
+    recorder = record_states(hass, "samsung_refrigerator_7c4e")
 
     await replay_events(hass, capture, recorder)
 
@@ -302,10 +302,10 @@ async def test_replay_door_capture(hass: HomeAssistant) -> None:
             state.attributes[ATTR_UNIT_OF_MEASUREMENT] == UnitOfTemperature.FAHRENHEIT
         )
 
-    assert entry.title == "Samsung Refrigerator (231A)"
-    assert entry.data == {CONF_DEVICE_TYPE: 0x00, CONF_SERIAL_TAIL: "231A"}
+    assert entry.title == "Samsung Refrigerator (7C4E)"
+    assert entry.data == {CONF_DEVICE_TYPE: 0x00, CONF_SERIAL_TAIL: "7C4E"}
     device = refrigerator_device(hass, entry.entry_id)
-    assert device.name == "Samsung Refrigerator (231A)"
+    assert device.name == "Samsung Refrigerator (7C4E)"
     assert device.model == "Refrigerator"
     assert hass.config_entries.flow.async_progress() == []
 
@@ -317,7 +317,7 @@ async def test_replay_freezer_drawer_capture(hass: HomeAssistant) -> None:
     cues = {event["cue"]: event["t"] for event in capture["events"] if "cue" in event}
     assert list(cues) == ["OPEN_CUE", "CLOSE_CUE", "DONE"]
     await setup_entry(hass)
-    recorder = record_states(hass, "samsung_refrigerator_231a")
+    recorder = record_states(hass, "samsung_refrigerator_7c4e")
 
     await replay_events(hass, capture, recorder)
 
@@ -351,7 +351,7 @@ async def test_replay_setpoint_capture(
     ]
     assert [target for _, target in taps] == ["36", "37"]
     await setup_entry(hass)
-    recorder = record_states(hass, "samsung_refrigerator_231a")
+    recorder = record_states(hass, "samsung_refrigerator_7c4e")
     expected = [target for _, target in taps]
     if already_listening:
         # The capture starts seconds before the first tap and holds no status
@@ -426,7 +426,7 @@ async def test_replay_rapid_mode_capture(
     assert before == after == ["Fridge, 37°F", "Freezer, 0°F"]
     assert shown_by_app in during
     await setup_entry(hass)
-    recorder = record_states(hass, "samsung_refrigerator_231a")
+    recorder = record_states(hass, "samsung_refrigerator_7c4e")
     # Home Assistant normally knows the refrigerator before a mode is switched
     # on, and the Power Cool log holds no status frame from before the tap.
     recorder.now = -1.0
@@ -453,7 +453,7 @@ async def test_replay_power_cool_capture_from_cold_start(hass: HomeAssistant) ->
     """A refrigerator first heard during Power Cool shows 37 F once it ends."""
     capture = load_fixture("rf25c5551sr_power_cool.json")
     await setup_entry(hass)
-    recorder = record_states(hass, "samsung_refrigerator_231a")
+    recorder = record_states(hass, "samsung_refrigerator_7c4e")
 
     await replay_events(hass, capture, recorder)
 
@@ -552,8 +552,8 @@ async def test_replay_hackrf_capture(
     )
 
     # The serial number tail is only sent in the scan response.
-    serial_tail = "231A" if active else None
-    title = "Samsung Refrigerator (231A)" if active else "Samsung Refrigerator"
+    serial_tail = "7C4E" if active else None
+    title = "Samsung Refrigerator (7C4E)" if active else "Samsung Refrigerator"
     assert entry.runtime_data.appliance.serial_tail == serial_tail
     assert entry.data == {CONF_DEVICE_TYPE: 0x00, CONF_SERIAL_TAIL: serial_tail}
     assert entry.title == title
@@ -781,7 +781,7 @@ async def test_replay_esphome_proxy_capture(
         ["Fridge, 37°F", "Freezer, 0°F"],
     ]
     entry = await setup_entry(hass)
-    recorder = record_states(hass, "samsung_refrigerator_231a")
+    recorder = record_states(hass, "samsung_refrigerator_7c4e")
 
     await replay_proxy_reports(hass, capture, recorder, with_raw=with_raw)
 
@@ -799,8 +799,8 @@ async def test_replay_esphome_proxy_capture(
     assert cool_on < cool_seen < cool_off < cool_gone < freeze_on
     assert freeze_on < freeze_seen < freeze_off < freeze_gone < lowered
     assert lowered < lowered_seen < restored < restored_seen
-    assert entry.title == "Samsung Refrigerator (231A)"
-    assert entry.runtime_data.appliance.serial_tail == "231A"
+    assert entry.title == "Samsung Refrigerator (7C4E)"
+    assert entry.runtime_data.appliance.serial_tail == "7C4E"
     assert hass.config_entries.flow.async_progress() == []
 
 
@@ -867,17 +867,17 @@ async def test_replay_esphome_proxy_capture_from_discovery(
     assert [flow["context"]["source"] for flow in flows] == [SOURCE_BLUETOOTH]
     assert flows[0]["context"]["unique_id"] == FRIDGE_ADDRESS
     assert flows[0]["context"]["title_placeholders"] == {
-        "name": "Samsung Refrigerator (231A)"
+        "name": "Samsung Refrigerator (7C4E)"
     }
     result = await hass.config_entries.flow.async_configure(
         flows[0]["flow_id"], {"next_step_id": "add"}
     )
     await hass.async_block_till_done()
     assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert result["title"] == "Samsung Refrigerator (231A)"
-    assert result["data"] == {CONF_DEVICE_TYPE: 0x00, CONF_SERIAL_TAIL: "231A"}
+    assert result["title"] == "Samsung Refrigerator (7C4E)"
+    assert result["data"] == {CONF_DEVICE_TYPE: 0x00, CONF_SERIAL_TAIL: "7C4E"}
     entry = result["result"]
-    recorder = record_states(hass, "samsung_refrigerator_231a")
+    recorder = record_states(hass, "samsung_refrigerator_7c4e")
 
     await replay_proxy_reports(
         hass, {"events": capture["events"]}, recorder, with_raw=with_raw
@@ -890,7 +890,7 @@ async def test_replay_esphome_proxy_capture_from_discovery(
     assert recorder.states(KEY_FRIDGE_TEMPERATURE) == ["36", "37"]
     assert recorder.states(KEY_FREEZER_TEMPERATURE) == []
     assert recorder.states(KEY_DOOR) == []
-    assert entry.title == "Samsung Refrigerator (231A)"
+    assert entry.title == "Samsung Refrigerator (7C4E)"
     assert refrigerator_device(hass, entry.entry_id).name == entry.title
     assert hass.config_entries.flow.async_progress() == []
     assert len(hass.config_entries.async_entries(DOMAIN)) == 1

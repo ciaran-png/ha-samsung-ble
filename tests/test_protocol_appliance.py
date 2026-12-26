@@ -76,23 +76,23 @@ def test_identity_then_status_are_merged() -> None:
     appliance = SamsungAppliance()
 
     assert isinstance(appliance.update(FRIDGE_420C_WITH_SCAN_RSP), SamsungIdentity420C)
-    assert appliance.wifi_mac == "AA:BB:CC:00:23:1A"
+    assert appliance.wifi_mac == "AA:BB:CC:00:7C:4E"
     assert appliance.setup_id == "RE06"
     assert appliance.owned is True
-    assert appliance.serial_tail == "231A"
+    assert appliance.serial_tail == "7C4E"
     assert appliance.device_type_id is None
 
     assert isinstance(appliance.update(FRIDGE_DOOR_OPEN), SamsungStatus421F)
     assert appliance.product_group is ProductGroup.REFRIGERATOR
     assert appliance.device_type_name == "REFRIGERATOR"
     assert appliance.door_open is True
-    assert appliance.wifi_mac == "AA:BB:CC:00:23:1A"
-    assert appliance.serial_tail == "231A"
+    assert appliance.wifi_mac == "AA:BB:CC:00:7C:4E"
+    assert appliance.serial_tail == "7C4E"
 
     # A later identity burst without scan response keeps status and serial.
     appliance.update(FRIDGE_420C)
     assert appliance.door_open is True
-    assert appliance.serial_tail == "231A"
+    assert appliance.serial_tail == "7C4E"
 
 
 def test_serial_tail_from_standalone_scan_response() -> None:
@@ -101,7 +101,7 @@ def test_serial_tail_from_standalone_scan_response() -> None:
     appliance.update(FRIDGE_IDLE)
     assert appliance.serial_tail is None
     assert isinstance(appliance.update(SCAN_RSP), SamsungScanResponse)
-    assert appliance.serial_tail == "231A"
+    assert appliance.serial_tail == "7C4E"
     assert appliance.temperature("fridge").value == 37
 
 
@@ -554,8 +554,8 @@ def test_replay_door_capture() -> None:
         True,
         False,
     ]
-    assert appliance.serial_tail == "231A"
-    assert appliance.wifi_mac == "AA:BB:CC:00:23:1A"
+    assert appliance.serial_tail == "7C4E"
+    assert appliance.wifi_mac == "AA:BB:CC:00:7C:4E"
     assert appliance.temperature("fridge").value == 37
     assert appliance.temperature("freezer").value == 0
 

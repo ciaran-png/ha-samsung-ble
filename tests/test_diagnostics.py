@@ -41,8 +41,8 @@ from .helpers import (
 )
 
 WASHER_ADDRESS = "AA:BB:CC:DD:EE:01"
-SERIAL_TAIL = "231A"
-DEFAULT_TITLE = "Samsung Refrigerator (231A)"
+SERIAL_TAIL = "7C4E"
+DEFAULT_TITLE = "Samsung Refrigerator (7C4E)"
 
 # A fixed entry id: a random one could contain a searched string by accident.
 ENTRY_ID = "samsung_ble_diagnostics_test"
@@ -75,7 +75,7 @@ UNREAD_FRAMES = [
     pytest.param(0x00, FRIDGE_UNKNOWN_RECORD, False, id="fridge_unknown_record"),
     pytest.param(0x78, HOOD_HEADER, True, id="hood"),
 ]
-HOOD_TITLE = "Samsung Hood (231A)"
+HOOD_TITLE = "Samsung Hood (7C4E)"
 
 # What the entities of the refrigerator hold after an identity frame and
 # FRIDGE_IDLE, as the diagnostics show it.
@@ -231,13 +231,13 @@ def test_find_leaks_detects_every_form() -> None:
     """Test the leak search itself recognises each identifier and notation."""
     leaky = {
         "nested": [
-            {"a": "prefix AA:BB:CC:00:23:1A suffix"},
-            {"b": "420c83075d30414a54524530060401aabbcc00231a0a0204"},
-            {"c": "AA-BB-CC-00-23-1A", "d": "aa bb cc 00 23 1a"},
-            {"e": "serial 231A", "f": "421f000032333141", "g": "32:33:31:41"},
-            {"h": "My Samsung Refrigerator (231A)"},
+            {"a": "prefix AA:BB:CC:00:7C:4E suffix"},
+            {"b": "420c83075d30414a54524530060401aabbcc007c4e0a0204"},
+            {"c": "AA-BB-CC-00-7C-4E", "d": "aa bb cc 00 7c 4e"},
+            {"e": "serial 7C4E", "f": "421f000037433445", "g": "37:43:34:45"},
+            {"h": "My Samsung Refrigerator (7C4E)"},
             {"i": "a4:b5:c6:d7:e8:f9", "j": "00A4B5C6D7E8F900"},
-            {"k": "421f78001a2300ccbbaaff", "l": "ffF9E8D7C6B5A4ff"},
+            {"k": "421f78004e7c00ccbbaaff", "l": "ffF9E8D7C6B5A4ff"},
         ]
     }
 
@@ -245,17 +245,17 @@ def test_find_leaks_detects_every_form() -> None:
         leaky, address=FRIDGE_ADDRESS, title=DEFAULT_TITLE, wifi_mac=OTHER_WIFI_MAC
     ) == sorted(
         {
-            "aa:bb:cc:00:23:1a",
-            "aabbcc00231a",
-            "aa-bb-cc-00-23-1a",
-            "aa bb cc 00 23 1a",
-            "231a",
-            "32333141",
-            "32:33:31:41",
-            "samsung refrigerator (231a)",
+            "aa:bb:cc:00:7c:4e",
+            "aabbcc007c4e",
+            "aa-bb-cc-00-7c-4e",
+            "aa bb cc 00 7c 4e",
+            "7c4e",
+            "37433445",
+            "37:43:34:45",
+            "samsung refrigerator (7c4e)",
             "a4:b5:c6:d7:e8:f9",
             "a4b5c6d7e8f9",
-            "1a2300ccbbaa",
+            "4e7c00ccbbaa",
             "f9e8d7c6b5a4",
         }
     )
@@ -730,7 +730,7 @@ async def test_diagnostics_do_not_mask_padding(
         pytest.param("kitchen-refrigerator", id="not_hex"),
         # How macOS names a device: an identifier in place of the address.
         pytest.param(
-            "-".join(["AABBCCDD", "0000", "4000", "8000", "AABBCC00231A"]),  # noqa: FLY002
+            "-".join(["AABBCCDD", "0000", "4000", "8000", "AABBCC007C4E"]),  # noqa: FLY002
             id="identifier",
         ),
     ],
@@ -1008,7 +1008,7 @@ async def test_diagnostics_washer_with_serial_tail(
     await inject_all(
         hass, [{"payload": WASHER_RUNNING + SCAN_RSP}], address=WASHER_ADDRESS
     )
-    assert entry.title == "Samsung Washer (231A)"
+    assert entry.title == "Samsung Washer (7C4E)"
 
     diagnostics = await get_diagnostics_for_config_entry(hass, hass_client, entry)
 

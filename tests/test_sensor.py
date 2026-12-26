@@ -283,14 +283,14 @@ def celsius_to_fahrenheit(value: float) -> float:
     [
         (
             FRIDGE,
-            "sensor.samsung_refrigerator_231a_fridge_temperature",
-            "Samsung Refrigerator (231A) Fridge temperature",
+            "sensor.samsung_refrigerator_7c4e_fridge_temperature",
+            "Samsung Refrigerator (7C4E) Fridge temperature",
             37,
         ),
         (
             FREEZER,
-            "sensor.samsung_refrigerator_231a_freezer_temperature",
-            "Samsung Refrigerator (231A) Freezer temperature",
+            "sensor.samsung_refrigerator_7c4e_freezer_temperature",
+            "Samsung Refrigerator (7C4E) Freezer temperature",
             0,
         ),
     ],
@@ -1419,12 +1419,12 @@ async def test_alternating_identity_and_status_bursts(
     assert sensor_state(hass, FREEZER) == "0"
 
     # The scan response taught the serial number tail.
-    assert entry.data[CONF_SERIAL_TAIL] == "231A"
+    assert entry.data[CONF_SERIAL_TAIL] == "7C4E"
     assert entry.data[CONF_DEVICE_TYPE] == 0x00
-    assert entry.title == "Samsung Refrigerator (231A)"
+    assert entry.title == "Samsung Refrigerator (7C4E)"
     devices = dr.async_entries_for_config_entry(device_registry, entry.entry_id)
     assert len(devices) == 1
-    assert devices[0].name == "Samsung Refrigerator (231A)"
+    assert devices[0].name == "Samsung Refrigerator (7C4E)"
 
 
 @pytest.mark.usefixtures("us_customary_units", "entity_registry_enabled_by_default")
@@ -1432,13 +1432,13 @@ async def test_alternating_identity_and_status_bursts(
     ("payload", "raw", "serial_tail"),
     [
         pytest.param(FRIDGE_420C, None, None, id="identity"),
-        pytest.param(FRIDGE_420C_WITH_SCAN_RSP, None, "231A", id="concatenated"),
+        pytest.param(FRIDGE_420C_WITH_SCAN_RSP, None, "7C4E", id="concatenated"),
         pytest.param(
             # Active scanners that report raw data: the scan response is the
             # only 0x0075 value left in manufacturer_data.
             SCAN_RSP,
             raw_advertisement(FRIDGE_420C, SCAN_RSP),
-            "231A",
+            "7C4E",
             id="raw_advertisement",
         ),
     ],
@@ -1455,7 +1455,7 @@ async def test_identity_frame_creates_diagnostics(
     await inject_payload(hass, payload, raw=raw)
 
     assert sensor_state(hass, SETUP_ID) == "RE06"
-    assert sensor_state(hass, WIFI_MAC) == "AA:BB:CC:00:23:1A"
+    assert sensor_state(hass, WIFI_MAC) == "AA:BB:CC:00:7C:4E"
     assert sensor_state(hass, FRIDGE) == "37"
     assert sensor_state(hass, FREEZER) == "0"
     assert entry.data[CONF_SERIAL_TAIL] == serial_tail
@@ -1470,7 +1470,7 @@ async def test_bare_scan_response_creates_no_identity_sensors(
 
     await inject_payload(hass, SCAN_RSP)
 
-    assert entry.data[CONF_SERIAL_TAIL] == "231A"
+    assert entry.data[CONF_SERIAL_TAIL] == "7C4E"
     assert get_entity_id(hass, SETUP_ID) is None
     assert get_entity_id(hass, WIFI_MAC) is None
 
@@ -1488,7 +1488,7 @@ async def test_flexzone_sensor_is_added_dynamically(hass: HomeAssistant) -> None
     await inject_payload(hass, FRIDGE_FLEXZONE)
 
     entity_id = get_entity_id(hass, FLEXZONE)
-    assert entity_id == "sensor.samsung_refrigerator_231a_flexzone_temperature"
+    assert entity_id == "sensor.samsung_refrigerator_7c4e_flexzone_temperature"
     state = hass.states.get(entity_id)
     assert state is not None
     assert state.state == "30"
@@ -1497,7 +1497,7 @@ async def test_flexzone_sensor_is_added_dynamically(hass: HomeAssistant) -> None
     assert state.attributes[ATTR_STATE_CLASS] == SensorStateClass.MEASUREMENT
     assert (
         state.attributes[ATTR_FRIENDLY_NAME]
-        == "Samsung Refrigerator (231A) FlexZone temperature"
+        == "Samsung Refrigerator (7C4E) FlexZone temperature"
     )
     assert sensor_state(hass, FRIDGE) == "37"
     assert sensor_state(hass, FREEZER) == "0"
@@ -1729,7 +1729,7 @@ async def test_diagnostic_sensors(hass: HomeAssistant) -> None:
     await inject_payload(hass, FRIDGE_IDLE, rssi=-60)
 
     entity_id = get_entity_id(hass, SIGNAL_STRENGTH)
-    assert entity_id == "sensor.samsung_refrigerator_231a_signal_strength"
+    assert entity_id == "sensor.samsung_refrigerator_7c4e_signal_strength"
     state = hass.states.get(entity_id)
     assert state is not None
     assert state.state == "-60"
@@ -1740,7 +1740,7 @@ async def test_diagnostic_sensors(hass: HomeAssistant) -> None:
     assert state.attributes[ATTR_STATE_CLASS] == SensorStateClass.MEASUREMENT
 
     entity_id = get_entity_id(hass, DEVICE_TYPE)
-    assert entity_id == "sensor.samsung_refrigerator_231a_appliance_type"
+    assert entity_id == "sensor.samsung_refrigerator_7c4e_appliance_type"
     state = hass.states.get(entity_id)
     assert state is not None
     assert state.state == "refrigerator"
@@ -1755,16 +1755,16 @@ async def test_diagnostic_sensors(hass: HomeAssistant) -> None:
     await inject_payload(hass, FRIDGE_420C, rssi=-72)
 
     entity_id = get_entity_id(hass, SETUP_ID)
-    assert entity_id == "sensor.samsung_refrigerator_231a_setup_id"
+    assert entity_id == "sensor.samsung_refrigerator_7c4e_setup_id"
     state = hass.states.get(entity_id)
     assert state is not None
     assert state.state == "RE06"
 
     entity_id = get_entity_id(hass, WIFI_MAC)
-    assert entity_id == "sensor.samsung_refrigerator_231a_hardware_mac_address"
+    assert entity_id == "sensor.samsung_refrigerator_7c4e_hardware_mac_address"
     state = hass.states.get(entity_id)
     assert state is not None
-    assert state.state == "AA:BB:CC:00:23:1A"
+    assert state.state == "AA:BB:CC:00:7C:4E"
 
     assert sensor_state(hass, SIGNAL_STRENGTH) == "-72"
     assert sensor_state(hass, DEVICE_TYPE) == "refrigerator"
@@ -1849,7 +1849,7 @@ async def test_identity_before_status_diagnostics(hass: HomeAssistant) -> None:
     await inject_payload(hass, FRIDGE_420C_WITH_SCAN_RSP, rssi=-64)
 
     assert sensor_state(hass, SETUP_ID) == "RE06"
-    assert sensor_state(hass, WIFI_MAC) == "AA:BB:CC:00:23:1A"
+    assert sensor_state(hass, WIFI_MAC) == "AA:BB:CC:00:7C:4E"
     assert sensor_state(hass, SIGNAL_STRENGTH) == "-64"
     assert get_entity_id(hass, DEVICE_TYPE) is None
 

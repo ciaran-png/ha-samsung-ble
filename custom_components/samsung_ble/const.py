@@ -98,7 +98,7 @@ def appliance_name(device_type_id: int | None) -> str:
 
 
 def appliance_title(device_type_id: int | None, serial_tail: str | None) -> str:
-    """Build a title such as ``Samsung Refrigerator (231A)``."""
+    """Build a title such as ``Samsung Refrigerator (7C4E)``."""
     title = f"{MANUFACTURER} {appliance_name(device_type_id)}"
     if serial_tail:
         title = f"{title} ({serial_tail})"

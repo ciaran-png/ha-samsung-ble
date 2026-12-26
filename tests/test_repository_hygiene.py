@@ -103,12 +103,12 @@ def test_audit_allows_placeholders(tmp_path: Path) -> None:
     audit = _load_audit(tmp_path)
     clean = tmp_path / "notes.md"
     clean.write_text(
-        "AA:BB:CC:DD:EE:FF aa:bb:cc:00:23:1a C0:FF:EE:00:00:01 00:00:00:00:00:01\n"
-        f"{IDENTITY_FRAME_START}aabbcc00231a{IDENTITY_FRAME_END}\n"
+        "AA:BB:CC:DD:EE:FF aa:bb:cc:00:7c:4e C0:FF:EE:00:00:01 00:00:00:00:00:01\n"
+        f"{IDENTITY_FRAME_START}aabbcc007c4e{IDENTITY_FRAME_END}\n"
         f"{IDENTITY_FRAME_START}000000000000{IDENTITY_FRAME_END}\n"
         "0000fd44-0000-1000-8000-00805f9b34fb\n"
         "421f0000040103014d2201030028220301f00401f0ffffff\n"
-        "Home Assistant 2026.10.4, Samsung Refrigerator (231A)\n"
+        "Home Assistant 2026.10.4, Samsung Refrigerator (7C4E)\n"
     )
     assert audit.check_text_file(clean) == []
 

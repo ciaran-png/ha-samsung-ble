@@ -387,16 +387,16 @@ async def test_metadata_learned_from_status_then_scan_response(
 
     await inject_payload(hass, SCAN_RSP)
 
-    assert dict(entry.data) == {CONF_DEVICE_TYPE: 0x00, CONF_SERIAL_TAIL: "231A"}
-    assert entry.title == "Samsung Refrigerator (231A)"
+    assert dict(entry.data) == {CONF_DEVICE_TYPE: 0x00, CONF_SERIAL_TAIL: "7C4E"}
+    assert entry.title == "Samsung Refrigerator (7C4E)"
     device = single_device(hass, entry)
-    assert device.name == "Samsung Refrigerator (231A)"
+    assert device.name == "Samsung Refrigerator (7C4E)"
     assert device.model == "Refrigerator"
     assert device.manufacturer == "Samsung"
     assert device.name_by_user is None
     # The entities follow the new device name.
     door = get_state(hass, "binary_sensor", "door")
-    assert door.attributes["friendly_name"] == "Samsung Refrigerator (231A) Door"
+    assert door.attributes["friendly_name"] == "Samsung Refrigerator (7C4E) Door"
     assert entry.state is ConfigEntryState.LOADED
 
 
@@ -414,8 +414,8 @@ async def test_metadata_learned_from_status_then_scan_response(
         ),
         pytest.param(
             bytes.fromhex("421f000002" + "01024d22" + "03010f" + "ff" * 12) + SCAN_RSP,
-            "231A",
-            "Samsung Refrigerator (231A)",
+            "7C4E",
+            "Samsung Refrigerator (7C4E)",
             id="impossible-length-with-scan-response",
         ),
     ],
@@ -460,10 +460,10 @@ async def test_metadata_learned_from_replayed_advertisement(
     entry = await setup_unknown_appliance(hass)
 
     assert entry.state is ConfigEntryState.LOADED
-    assert dict(entry.data) == {CONF_DEVICE_TYPE: 0x00, CONF_SERIAL_TAIL: "231A"}
-    assert entry.title == "Samsung Refrigerator (231A)"
+    assert dict(entry.data) == {CONF_DEVICE_TYPE: 0x00, CONF_SERIAL_TAIL: "7C4E"}
+    assert entry.title == "Samsung Refrigerator (7C4E)"
     device = single_device(hass, entry)
-    assert device.name == "Samsung Refrigerator (231A)"
+    assert device.name == "Samsung Refrigerator (7C4E)"
     assert device.model == "Refrigerator"
     assert get_state(hass, "binary_sensor", "door").state == STATE_OFF
     assert error_records(caplog) == []
@@ -493,10 +493,10 @@ async def test_metadata_learned_identity_first(hass: HomeAssistant) -> None:
 
     await inject_payload(hass, FRIDGE_420C_WITH_SCAN_RSP)
 
-    assert dict(entry.data) == {CONF_DEVICE_TYPE: 0x00, CONF_SERIAL_TAIL: "231A"}
-    assert entry.title == "Samsung Refrigerator (231A)"
+    assert dict(entry.data) == {CONF_DEVICE_TYPE: 0x00, CONF_SERIAL_TAIL: "7C4E"}
+    assert entry.title == "Samsung Refrigerator (7C4E)"
     device = single_device(hass, entry)
-    assert device.name == "Samsung Refrigerator (231A)"
+    assert device.name == "Samsung Refrigerator (7C4E)"
     assert device.model == "Refrigerator"
 
 
@@ -506,16 +506,16 @@ async def test_serial_tail_learned_before_type(hass: HomeAssistant) -> None:
 
     await inject_payload(hass, FRIDGE_420C_WITH_SCAN_RSP)
 
-    assert dict(entry.data) == {CONF_DEVICE_TYPE: None, CONF_SERIAL_TAIL: "231A"}
-    assert entry.title == "Samsung Appliance (231A)"
-    assert single_device(hass, entry).name == "Samsung Appliance (231A)"
+    assert dict(entry.data) == {CONF_DEVICE_TYPE: None, CONF_SERIAL_TAIL: "7C4E"}
+    assert entry.title == "Samsung Appliance (7C4E)"
+    assert single_device(hass, entry).name == "Samsung Appliance (7C4E)"
 
     await inject_payload(hass, FRIDGE_IDLE)
 
-    assert dict(entry.data) == {CONF_DEVICE_TYPE: 0x00, CONF_SERIAL_TAIL: "231A"}
-    assert entry.title == "Samsung Refrigerator (231A)"
+    assert dict(entry.data) == {CONF_DEVICE_TYPE: 0x00, CONF_SERIAL_TAIL: "7C4E"}
+    assert entry.title == "Samsung Refrigerator (7C4E)"
     device = single_device(hass, entry)
-    assert device.name == "Samsung Refrigerator (231A)"
+    assert device.name == "Samsung Refrigerator (7C4E)"
     assert device.model == "Refrigerator"
 
 
@@ -548,7 +548,7 @@ async def test_user_title_is_preserved(hass: HomeAssistant) -> None:
     await inject_payload(hass, SCAN_RSP)
 
     assert entry.title == "Kitchen Fridge"
-    assert dict(entry.data) == {CONF_DEVICE_TYPE: 0x00, CONF_SERIAL_TAIL: "231A"}
+    assert dict(entry.data) == {CONF_DEVICE_TYPE: 0x00, CONF_SERIAL_TAIL: "7C4E"}
     device = single_device(hass, entry)
     assert device.name == "Kitchen Fridge"
     assert device.model == "Refrigerator"
@@ -565,9 +565,9 @@ async def test_title_renamed_while_running_is_preserved(hass: HomeAssistant) -> 
     await inject_payload(hass, SCAN_RSP)
 
     assert entry.title == "Garage Fridge"
-    assert dict(entry.data) == {CONF_DEVICE_TYPE: 0x00, CONF_SERIAL_TAIL: "231A"}
+    assert dict(entry.data) == {CONF_DEVICE_TYPE: 0x00, CONF_SERIAL_TAIL: "7C4E"}
     # The device still carried its generated name, so that one is completed.
-    assert single_device(hass, entry).name == "Samsung Refrigerator (231A)"
+    assert single_device(hass, entry).name == "Samsung Refrigerator (7C4E)"
     assert entry.state is ConfigEntryState.LOADED
 
 
@@ -582,10 +582,10 @@ async def test_device_renamed_by_user_is_untouched(hass: HomeAssistant) -> None:
 
     await inject_payload(hass, SCAN_RSP)
 
-    assert entry.title == "Samsung Refrigerator (231A)"
+    assert entry.title == "Samsung Refrigerator (7C4E)"
     device = single_device(hass, entry)
     assert device.name_by_user == "Kitchen fridge"
-    assert device.name == "Samsung Refrigerator (231A)"
+    assert device.name == "Samsung Refrigerator (7C4E)"
     door = get_state(hass, "binary_sensor", "door")
     assert door.attributes["friendly_name"] == "Kitchen fridge Door"
 
@@ -621,16 +621,16 @@ async def test_serial_tail_sources(
     inject_service_info(hass, make_service_info(**advertisement))
     await hass.async_block_till_done()
 
-    assert entry.runtime_data.appliance.serial_tail == "231A"
-    assert dict(entry.data) == {CONF_DEVICE_TYPE: 0x00, CONF_SERIAL_TAIL: "231A"}
-    assert entry.title == "Samsung Refrigerator (231A)"
-    assert single_device(hass, entry).name == "Samsung Refrigerator (231A)"
+    assert entry.runtime_data.appliance.serial_tail == "7C4E"
+    assert dict(entry.data) == {CONF_DEVICE_TYPE: 0x00, CONF_SERIAL_TAIL: "7C4E"}
+    assert entry.title == "Samsung Refrigerator (7C4E)"
+    assert single_device(hass, entry).name == "Samsung Refrigerator (7C4E)"
 
 
 @pytest.mark.parametrize(
     "tail",
     [
-        b"231a\x04\x02\x08\x08",
+        b"7c4e\x04\x02\x08\x08",
         b"23 A\x04\x02\x08\x08",
         b"\x00\x00\x00\x00\x04\x02\x08\x08",
         b"\xff\xff\xff\xff\xff\xff\xff\xff",
@@ -720,8 +720,8 @@ async def test_entry_updated_once_per_learned_fact(hass: HomeAssistant) -> None:
         await inject_payload(hass, SCAN_RSP)
         assert metadata_updates(mock_update_entry)[1:] == [
             {
-                "data": {CONF_DEVICE_TYPE: 0x00, CONF_SERIAL_TAIL: "231A"},
-                "title": "Samsung Refrigerator (231A)",
+                "data": {CONF_DEVICE_TYPE: 0x00, CONF_SERIAL_TAIL: "7C4E"},
+                "title": "Samsung Refrigerator (7C4E)",
             }
         ]
 
@@ -750,7 +750,7 @@ async def test_user_title_update_only_writes_data(hass: HomeAssistant) -> None:
         await inject_payload(hass, FRIDGE_IDLE_WITH_SCAN_RSP)
 
     assert metadata_updates(mock_update_entry) == [
-        {"data": {CONF_DEVICE_TYPE: 0x00, CONF_SERIAL_TAIL: "231A"}}
+        {"data": {CONF_DEVICE_TYPE: 0x00, CONF_SERIAL_TAIL: "7C4E"}}
     ]
     assert entry.title == "Kitchen Fridge"
 
@@ -770,7 +770,7 @@ async def test_single_device_for_the_appliance(hass: HomeAssistant) -> None:
     assert device.connections == {(dr.CONNECTION_BLUETOOTH, FRIDGE_ADDRESS)}
     assert device.manufacturer == "Samsung"
     assert device.model == "Refrigerator"
-    assert device.name == "Samsung Refrigerator (231A)"
+    assert device.name == "Samsung Refrigerator (7C4E)"
     assert device.config_entry_id == entry.entry_id
     assert device.via_device_id is None
 
@@ -814,10 +814,10 @@ async def test_device_type_change_resets_retained_state(
     assert appliance.has_quick_control_alert is False
     assert appliance.door_open is None
     assert appliance.has_extended_fields is True
-    assert dict(entry.data) == {CONF_DEVICE_TYPE: 0x20, CONF_SERIAL_TAIL: "231A"}
-    assert entry.title == "Samsung Washer (231A)"
+    assert dict(entry.data) == {CONF_DEVICE_TYPE: 0x20, CONF_SERIAL_TAIL: "7C4E"}
+    assert entry.title == "Samsung Washer (7C4E)"
     device = single_device(hass, entry)
-    assert device.name == "Samsung Washer (231A)"
+    assert device.name == "Samsung Washer (7C4E)"
     assert device.model == "Washer"
     assert get_state(hass, "sensor", "operation_status").state == "running"
     assert get_state(hass, "binary_sensor", "power").state == STATE_ON
@@ -832,8 +832,8 @@ async def test_device_type_change_resets_retained_state(
     assert appliance.temperature("fridge") is None
     assert appliance.has_extended_fields is False
     assert appliance.operation_status is None
-    assert dict(entry.data) == {CONF_DEVICE_TYPE: 0x00, CONF_SERIAL_TAIL: "231A"}
-    assert entry.title == "Samsung Refrigerator (231A)"
+    assert dict(entry.data) == {CONF_DEVICE_TYPE: 0x00, CONF_SERIAL_TAIL: "7C4E"}
+    assert entry.title == "Samsung Refrigerator (7C4E)"
     assert single_device(hass, entry).model == "Refrigerator"
     assert get_state(hass, "binary_sensor", "power_cool").state == STATE_ON
     assert entry.state is ConfigEntryState.LOADED
@@ -989,9 +989,9 @@ async def test_washer_metadata(hass: HomeAssistant) -> None:
 
     await inject_payload(hass, WASHER_FINISHED + SCAN_RSP, address=WASHER_ADDRESS)
 
-    assert dict(entry.data) == {CONF_DEVICE_TYPE: 0x20, CONF_SERIAL_TAIL: "231A"}
-    assert entry.title == "Samsung Washer (231A)"
-    assert single_device(hass, entry).name == "Samsung Washer (231A)"
+    assert dict(entry.data) == {CONF_DEVICE_TYPE: 0x20, CONF_SERIAL_TAIL: "7C4E"}
+    assert entry.title == "Samsung Washer (7C4E)"
+    assert single_device(hass, entry).name == "Samsung Washer (7C4E)"
     assert (
         get_state(hass, "sensor", "operation_status", WASHER_ADDRESS).state == "ready"
     )

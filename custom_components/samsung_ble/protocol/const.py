@@ -28,7 +28,7 @@ PACKET_PREFIX_DQC_STATUS: Final = b"\x42\x1f"
 # payload with 0xFF to exactly this size; anything after it is scan-response
 # data that the host Bluetooth stack concatenated onto the same company id.
 PRIMARY_PAYLOAD_LEN: Final = 24
-# Length of the scan-response manufacturer payload ("231A" + 4 capability bytes).
+# Length of the scan-response manufacturer payload ("7C4E" + 4 capability bytes).
 SCAN_RESPONSE_PAYLOAD_LEN: Final = 8
 SERIAL_TAIL_LEN: Final = 4
 

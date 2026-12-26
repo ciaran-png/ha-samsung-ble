@@ -2,8 +2,8 @@
 
 Frame constants in this module are the manufacturer payload that follows the
 ``0x0075`` company identifier. The refrigerator frames are real captures from a
-Samsung RF25C5551SR/AA with the appliance's hardware address replaced by a
-placeholder; the other appliance frames are synthetic.
+Samsung RF25C5551SR/AA with the appliance's hardware address and serial tail
+replaced by made-up values; the other appliance frames are synthetic.
 """
 
 import json
@@ -14,13 +14,13 @@ import pytest
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
-FRIDGE_ADDRESS = "AA:BB:CC:00:23:1A"
+FRIDGE_ADDRESS = "AA:BB:CC:00:7C:4E"
 FRIDGE_NAME = "Fridge"
 
 # 0x420C identity: mnId "0AJT", setupId "RE06", owned, hardware MAC.
-FRIDGE_420C = bytes.fromhex("420c83075d30414a54524530060401aabbcc00231a0a0204")
-# Scan-response manufacturer payload: serial tail "231A" + 4 trailing bytes.
-SCAN_RSP = bytes.fromhex("3233314104020808")
+FRIDGE_420C = bytes.fromhex("420c83075d30414a54524530060401aabbcc007c4e0a0204")
+# Scan-response manufacturer payload: serial tail "7C4E" + 4 trailing bytes.
+SCAN_RSP = bytes.fromhex("3743344504020808")
 FRIDGE_420C_WITH_SCAN_RSP = FRIDGE_420C + SCAN_RSP
 
 # 0x421F telemetry.

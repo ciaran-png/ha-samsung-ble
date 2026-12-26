@@ -89,9 +89,9 @@ async def setup_entry(
     hass: HomeAssistant,
     *,
     address: str = FRIDGE_ADDRESS,
-    title: str = "Samsung Refrigerator (231A)",
+    title: str = "Samsung Refrigerator (7C4E)",
     device_type: int | None = 0x00,
-    serial_tail: str | None = "231A",
+    serial_tail: str | None = "7C4E",
 ) -> MockConfigEntry:
     """Create and set up a config entry for an appliance."""
     entry = MockConfigEntry(

@@ -492,7 +492,7 @@ def parse_421f(raw: Buffer) -> SamsungStatus421F | None:
 
 
 def parse_scan_response(raw: Buffer) -> SamsungScanResponse | None:
-    """Parse a stand-alone scan-response payload ("231A" + 4 trailing bytes)."""
+    """Parse a stand-alone scan-response payload ("7C4E" + 4 trailing bytes)."""
     raw = bytes(raw)
     if len(raw) != SCAN_RESPONSE_PAYLOAD_LEN:
         return None

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The capture fixtures and the examples now use a made-up serial tail and a made-up Bluetooth address. No change to the integration itself.
+
 ## 0.1.0, 2026-12-23
 
 First release.

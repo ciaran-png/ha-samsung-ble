@@ -112,7 +112,7 @@ the scanner receives it, the last four characters of the serial number.
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/discovery-dark.png">
-    <img src="docs/images/discovery-light.png" alt="Two discovered devices: Samsung Refrigerator (231A) and Samsung Washer" width="720">
+    <img src="docs/images/discovery-light.png" alt="Two discovered devices: Samsung Refrigerator (7C4E) and Samsung Washer" width="720">
   </picture>
 </p>
 
@@ -187,7 +187,7 @@ use the same Bluetooth company identifier and are filtered out.
 
 There is nothing to configure. The name includes the last four characters of
 the serial number when an active scanner has received them, for example
-`Samsung Refrigerator (231A)`. With passive scanners the name is
+`Samsung Refrigerator (7C4E)`. With passive scanners the name is
 `Samsung Refrigerator`.
 
 ### Is it yours?
@@ -466,7 +466,9 @@ a fresh virtual environment for each. CI runs the tests on both.
 
 The tests replay the bundled captures of the `RF25C5551SR/AA` through Home
 Assistant's Bluetooth stack; see [`tests/fixtures`](tests/fixtures). The
-appliance's hardware address in those captures is replaced by a placeholder.
+appliance's hardware address and the last four characters of its serial number
+in those captures are replaced by made-up values, to keep the appliance's
+identifiers out of the repository.
 
 `scripts/audit_no_secrets.py` fails if a hardware address, device identifier,
 home directory path, local network address or raw capture file is about to be

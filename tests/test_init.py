@@ -498,7 +498,7 @@ async def test_two_appliances_coexist(
         device_registry, washer_entry.entry_id
     )
     assert fridge_device.id != washer_device.id
-    assert fridge_device.name == "Samsung Refrigerator (231A)"
+    assert fridge_device.name == "Samsung Refrigerator (7C4E)"
     assert fridge_device.model == "Refrigerator"
     assert washer_device.name == "Samsung Washer"
     assert washer_device.model == "Washer"
@@ -597,7 +597,7 @@ async def test_ignored_advertisement_keeps_states(
     assert coordinator.available is True
     assert coordinator.appliance.as_dict() == appliance_before
     assert state_snapshot(hass) == states_before
-    assert entry.title == "Samsung Refrigerator (231A)"
+    assert entry.title == "Samsung Refrigerator (7C4E)"
     assert entry.state is ConfigEntryState.LOADED
 
     # The next real frame is still decoded.
@@ -626,8 +626,8 @@ async def test_ignored_advertisement_before_first_frame(
     assert coordinator.appliance.status is None
     assert coordinator.appliance.identity is None
     assert coordinator.appliance.serial_tail is None
-    assert entry.title == "Samsung Refrigerator (231A)"
-    assert dict(entry.data) == {"device_type": 0x00, "serial_tail": "231A"}
+    assert entry.title == "Samsung Refrigerator (7C4E)"
+    assert dict(entry.data) == {"device_type": 0x00, "serial_tail": "7C4E"}
 
     await inject_payload(hass, FRIDGE_IDLE)
     assert get_state(hass, "binary_sensor", "door").state == STATE_OFF
@@ -748,7 +748,7 @@ async def test_remote_proxy_service_infos(
         raw=RAW_ADV_IDENTITY + RAW_SCAN_RSP,
     )
     appliance = entry.runtime_data.appliance
-    assert appliance.serial_tail == "231A"
+    assert appliance.serial_tail == "7C4E"
     assert appliance.setup_id == "RE06"
     assert appliance.owned is True
     assert appliance.status is None
@@ -761,7 +761,7 @@ async def test_remote_proxy_service_infos(
         connectable=False,
         raw=RAW_ADV_STATUS + RAW_EMPTY_SCAN_RSP,
     )
-    assert entry.title == "Samsung Refrigerator (231A)"
+    assert entry.title == "Samsung Refrigerator (7C4E)"
     assert get_state(hass, "binary_sensor", "door").state == STATE_OFF
     assert get_state(hass, "sensor", "fridge_temperature").state == "37"
     assert get_state(hass, "sensor", "freezer_temperature").state == "0"
@@ -813,14 +813,14 @@ class FakeProxyScanner(BaseHaRemoteScanner):
             (RAW_ADV_IDENTITY + RAW_SCAN_RSP,),
             (RAW_ADV_STATUS + RAW_EMPTY_SCAN_RSP,),
             (RAW_ADV_STATUS_DOOR_OPEN + RAW_EMPTY_SCAN_RSP,),
-            "231A",
+            "7C4E",
             id="active_proxy_merged_scan_response",
         ),
         pytest.param(
             (RAW_ADV_IDENTITY, RAW_SCAN_RSP),
             (RAW_ADV_STATUS, RAW_EMPTY_SCAN_RSP),
             (RAW_ADV_STATUS_DOOR_OPEN, RAW_EMPTY_SCAN_RSP),
-            "231A",
+            "7C4E",
             id="active_proxy_separate_scan_response",
         ),
     ],

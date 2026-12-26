@@ -1692,20 +1692,20 @@ async def test_serial_tail_is_kept_in_the_new_title(hass: HomeAssistant) -> None
     entry = await setup_entry(
         hass,
         address=ADDRESS,
-        title="Samsung Appliance (231A)",
+        title="Samsung Appliance (7C4E)",
         device_type=None,
-        serial_tail="231A",
+        serial_tail="7C4E",
     )
 
     await inject(hass, WASHER_RUNNING)
 
-    assert entry.title == "Samsung Washer (231A)"
-    assert entry.data == {CONF_DEVICE_TYPE: WASHER, CONF_SERIAL_TAIL: "231A"}
+    assert entry.title == "Samsung Washer (7C4E)"
+    assert entry.data == {CONF_DEVICE_TYPE: WASHER, CONF_SERIAL_TAIL: "7C4E"}
     device = get_device(hass, entry)
-    assert device.name == "Samsung Washer (231A)"
+    assert device.name == "Samsung Washer (7C4E)"
     assert device.model == "Washer"
     assert (
-        hass.states.get("sensor.samsung_washer_231a_operation_status").state
+        hass.states.get("sensor.samsung_washer_7c4e_operation_status").state
         == "running"
     )
 
@@ -1716,10 +1716,10 @@ async def test_serial_tail_learned_with_the_status_frame(hass: HomeAssistant) ->
 
     await inject(hass, WASHER_RUNNING + SCAN_RSP)
 
-    assert entry.title == "Samsung Washer (231A)"
-    assert entry.data == {CONF_DEVICE_TYPE: WASHER, CONF_SERIAL_TAIL: "231A"}
+    assert entry.title == "Samsung Washer (7C4E)"
+    assert entry.data == {CONF_DEVICE_TYPE: WASHER, CONF_SERIAL_TAIL: "7C4E"}
     device = get_device(hass, entry)
-    assert device.name == "Samsung Washer (231A)"
+    assert device.name == "Samsung Washer (7C4E)"
     assert device.model == "Washer"
     assert states_of(hass, "operation_status", "progress") == {
         "operation_status": "running",
@@ -1735,21 +1735,21 @@ async def test_serial_tail_then_type_are_both_added_to_the_title(
 
     await inject(hass, FRIDGE_420C + SCAN_RSP)
 
-    assert entry.title == "Samsung Appliance (231A)"
-    assert entry.data == {CONF_DEVICE_TYPE: None, CONF_SERIAL_TAIL: "231A"}
+    assert entry.title == "Samsung Appliance (7C4E)"
+    assert entry.data == {CONF_DEVICE_TYPE: None, CONF_SERIAL_TAIL: "7C4E"}
     device = get_device(hass, entry)
-    assert device.name == "Samsung Appliance (231A)"
+    assert device.name == "Samsung Appliance (7C4E)"
     assert device.model is None
 
     await inject(hass, WASHER_RUNNING)
 
-    assert entry.title == "Samsung Washer (231A)"
-    assert entry.data == {CONF_DEVICE_TYPE: WASHER, CONF_SERIAL_TAIL: "231A"}
+    assert entry.title == "Samsung Washer (7C4E)"
+    assert entry.data == {CONF_DEVICE_TYPE: WASHER, CONF_SERIAL_TAIL: "7C4E"}
     device = get_device(hass, entry)
-    assert device.name == "Samsung Washer (231A)"
+    assert device.name == "Samsung Washer (7C4E)"
     assert device.model == "Washer"
     assert (
-        hass.states.get("sensor.samsung_washer_231a_operation_status").state
+        hass.states.get("sensor.samsung_washer_7c4e_operation_status").state
         == "running"
     )
 

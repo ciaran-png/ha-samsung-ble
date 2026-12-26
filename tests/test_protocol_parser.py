@@ -54,8 +54,8 @@ def test_identity_with_scan_response() -> None:
     assert ident.mn_id == "0AJT"
     assert ident.setup_id == "RE06"
     assert ident.owned is True
-    assert ident.wifi_mac == "AA:BB:CC:00:23:1A"
-    assert ident.serial_tail == "231A"
+    assert ident.wifi_mac == "AA:BB:CC:00:7C:4E"
+    assert ident.serial_tail == "7C4E"
     assert ident.is_digital_appliance is True
 
 
@@ -63,7 +63,7 @@ def test_identity_without_scan_response() -> None:
     """The bare 24-byte ADV_IND payload has no serial tail."""
     ident = parse_420c(FRIDGE_420C)
     assert ident is not None
-    assert ident.wifi_mac == "AA:BB:CC:00:23:1A"
+    assert ident.wifi_mac == "AA:BB:CC:00:7C:4E"
     assert ident.serial_tail is None
 
 
@@ -149,7 +149,7 @@ def test_refrigerator_door_open_with_scan_response() -> None:
     status = parse_421f(FRIDGE_DOOR_OPEN_WITH_SCAN_RSP)
     assert status is not None
     assert status.door_open is True
-    assert status.serial_tail == "231A"
+    assert status.serial_tail == "7C4E"
     assert status.temperatures["fridge"].value == 37
 
 
@@ -585,13 +585,13 @@ def test_unknown_device_type() -> None:
 def test_scan_response_alone() -> None:
     """ESPHome proxies can deliver the scan response as its own payload."""
     frame = parse_scan_response(SCAN_RSP)
-    assert frame == SamsungScanResponse(serial_tail="231A", raw_hex=SCAN_RSP.hex())
+    assert frame == SamsungScanResponse(serial_tail="7C4E", raw_hex=SCAN_RSP.hex())
     assert is_supported_frame(frame) is False
 
 
 @pytest.mark.parametrize(
     "raw",
-    [b"", b"231A", b"\x00\x01\x02\x03\x04\x02\x08\x08", b"231A\x04\x02\x08\x08\x00"],
+    [b"", b"7C4E", b"\x00\x01\x02\x03\x04\x02\x08\x08", b"7C4E\x04\x02\x08\x08\x00"],
 )
 def test_scan_response_rejects_other_payloads(raw: bytes) -> None:
     """Only an 8-byte payload starting with 4 alphanumerics qualifies."""
@@ -661,7 +661,7 @@ def test_split_scan_response_returns_bytes(buffer_type: type) -> None:
     )
     assert type(primary) is bytes
     assert primary == FRIDGE_DOOR_OPEN
-    assert serial_tail == "231A"
+    assert serial_tail == "7C4E"
 
     primary, serial_tail = split_scan_response(buffer_type(FRIDGE_DOOR_OPEN))
     assert type(primary) is bytes

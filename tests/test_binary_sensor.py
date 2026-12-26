@@ -215,12 +215,12 @@ async def test_door(hass: HomeAssistant) -> None:
 
     await inject_payload(hass, FRIDGE_IDLE)
     entity_id = entity_id_for(hass, KEY_DOOR)
-    assert entity_id == "binary_sensor.samsung_refrigerator_231a_door"
+    assert entity_id == "binary_sensor.samsung_refrigerator_7c4e_door"
     state = hass.states.get(entity_id)
     assert state is not None
     assert state.state == STATE_OFF
     assert state.attributes[ATTR_DEVICE_CLASS] == BinarySensorDeviceClass.DOOR
-    assert state.attributes[ATTR_FRIENDLY_NAME] == "Samsung Refrigerator (231A) Door"
+    assert state.attributes[ATTR_FRIENDLY_NAME] == "Samsung Refrigerator (7C4E) Door"
 
     await inject_payload(hass, FRIDGE_DOOR_OPEN)
     assert state_of(hass, KEY_DOOR) == STATE_ON
@@ -541,12 +541,12 @@ async def test_door_unavailable_when_appliance_stops_advertising(
     [
         (
             KEY_POWER_COOL,
-            "binary_sensor.samsung_refrigerator_231a_power_cool",
+            "binary_sensor.samsung_refrigerator_7c4e_power_cool",
             "Power Cool",
         ),
         (
             KEY_POWER_FREEZE,
-            "binary_sensor.samsung_refrigerator_231a_power_freeze",
+            "binary_sensor.samsung_refrigerator_7c4e_power_freeze",
             "Power Freeze",
         ),
     ],
@@ -566,7 +566,7 @@ async def test_power_mode_entity(
     assert state is not None
     assert state.state == STATE_OFF
     assert state.attributes[ATTR_DEVICE_CLASS] == BinarySensorDeviceClass.RUNNING
-    assert state.attributes[ATTR_FRIENDLY_NAME] == f"Samsung Refrigerator (231A) {name}"
+    assert state.attributes[ATTR_FRIENDLY_NAME] == f"Samsung Refrigerator (7C4E) {name}"
     entity = er.async_get(hass).async_get(entity_id)
     assert entity is not None
     assert entity.entity_category is None
@@ -698,11 +698,11 @@ async def test_compartment_sensor_added_when_compartment_appears(
     [
         (
             KEY_QUICK_CONTROL_ALERT,
-            "binary_sensor.samsung_refrigerator_231a_quick_control_popup",
+            "binary_sensor.samsung_refrigerator_7c4e_quick_control_popup",
         ),
         (
             KEY_SMARTTHINGS_ONBOARDED,
-            "binary_sensor.samsung_refrigerator_231a_smartthings_onboarded",
+            "binary_sensor.samsung_refrigerator_7c4e_smartthings_onboarded",
         ),
     ],
     ids=["quick-control-alert", "smartthings-onboarded"],
@@ -723,9 +723,9 @@ async def test_diagnostic_binary_sensors_disabled_by_default(
     assert entity.entity_category is EntityCategory.DIAGNOSTIC
     assert hass.states.get(entity_id) is None
     assert sorted(hass.states.async_entity_ids(BINARY_SENSOR_DOMAIN)) == [
-        "binary_sensor.samsung_refrigerator_231a_door",
-        "binary_sensor.samsung_refrigerator_231a_power_cool",
-        "binary_sensor.samsung_refrigerator_231a_power_freeze",
+        "binary_sensor.samsung_refrigerator_7c4e_door",
+        "binary_sensor.samsung_refrigerator_7c4e_power_cool",
+        "binary_sensor.samsung_refrigerator_7c4e_power_freeze",
     ]
 
 
@@ -751,14 +751,14 @@ async def test_quick_control_alert(
     start_byte = 0x0F if expected == STATE_OFF else 0xF0
     await inject_payload(hass, with_byte(FRIDGE_IDLE, QUICK_CONTROL_INDEX, start_byte))
     entity_id = entity_id_for(hass, KEY_QUICK_CONTROL_ALERT)
-    assert entity_id == "binary_sensor.samsung_refrigerator_231a_quick_control_popup"
+    assert entity_id == "binary_sensor.samsung_refrigerator_7c4e_quick_control_popup"
     state = hass.states.get(entity_id)
     assert state is not None
     assert state.state == (STATE_ON if expected == STATE_OFF else STATE_OFF)
     assert ATTR_DEVICE_CLASS not in state.attributes
     assert (
         state.attributes[ATTR_FRIENDLY_NAME]
-        == "Samsung Refrigerator (231A) Quick Control popup"
+        == "Samsung Refrigerator (7C4E) Quick Control popup"
     )
 
     await inject_payload(hass, with_byte(FRIDGE_IDLE, QUICK_CONTROL_INDEX, alert_byte))
@@ -829,14 +829,14 @@ async def test_smartthings_onboarded(
     await inject_payload(hass, with_byte(FRIDGE_420C, IDENTITY_OWNED_INDEX, owned_byte))
 
     entity_id = entity_id_for(hass, KEY_SMARTTHINGS_ONBOARDED)
-    assert entity_id == "binary_sensor.samsung_refrigerator_231a_smartthings_onboarded"
+    assert entity_id == "binary_sensor.samsung_refrigerator_7c4e_smartthings_onboarded"
     state = hass.states.get(entity_id)
     assert state is not None
     assert state.state == expected
     assert ATTR_DEVICE_CLASS not in state.attributes
     assert (
         state.attributes[ATTR_FRIENDLY_NAME]
-        == "Samsung Refrigerator (231A) SmartThings onboarded"
+        == "Samsung Refrigerator (7C4E) SmartThings onboarded"
     )
     # An identity frame says nothing about the refrigerator itself.
     assert registered_keys(hass, BINARY_SENSOR_DOMAIN, FRIDGE_ADDRESS) == {
