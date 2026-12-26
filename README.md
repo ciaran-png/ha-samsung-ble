@@ -165,6 +165,11 @@ them as expected rather than proven.
 2. Add `https://github.com/ciaran-png/ha-samsung-ble` with the type **Integration**.
 3. Install **Samsung Appliances BLE** and restart Home Assistant.
 
+On Home Assistant 2026.11 and newer the built-in Marketplace takes the place of
+HACS. The button above opens this repository there too, or go to **Settings →
+Marketplace**, choose **Add from link** and paste the address above. Adding a
+repository this way needs the Marketplace to be connected to GitHub.
+
 ### Manual
 
 Copy `custom_components/samsung_ble` into the `custom_components` folder of
