@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.1.1, 2026-12-26
 
-- The capture fixtures and the examples now use a made-up serial tail and a made-up Bluetooth address. No change to the integration itself.
+- The example device in the docs, fixtures and screenshots was replaced with made-up values. No change to how the integration works.
+- README: how to add the repository in the Marketplace, on Home Assistant 2026.11 and newer.
 
 ## 0.1.0, 2026-12-23
 
