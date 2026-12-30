@@ -556,6 +556,10 @@ async def test_display_precision_untouched_without_unit_change(
     assert entity_registry.async_get(entity_id) is before
 
 
+@pytest.mark.skipif(
+    hasattr(SensorEntity, "internal_original_unit_of_measurement"),
+    reason="Home Assistant 2027.1 and newer update the precision themselves",
+)
 @pytest.mark.parametrize(
     ("first", "second", "stale_precision", "unit", "shown"),
     [
